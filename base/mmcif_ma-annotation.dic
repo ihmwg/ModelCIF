@@ -1,0 +1,1303 @@
+data_mmcif_ma-annotation.dic
+# Proposed component; no released dictionary is superseded.
+_pdbx_dictionary_component.datablock_id mmcif_ma-annotation.dic
+_pdbx_dictionary_component.dictionary_component_id mmcif_ma-annotation.dic
+_pdbx_dictionary_component.title 'ModelCIF annotation storage compatible with AtomWorks'
+_pdbx_dictionary_component.version 0.3.0
+_pdbx_dictionary_component_history.dictionary_component_id mmcif_ma-annotation.dic
+_pdbx_dictionary_component_history.version 0.3.0
+_pdbx_dictionary_component_history.update 2026-11-15
+_pdbx_dictionary_component_history.revision 'Define existing annotation columns and idx/val tables with ModelCIF context.'
+
+save_ma_annotation_context
+_category.description
+;
+Data items in this category identify one annotation snapshot in the data block and its ModelCIF data artifact. A block has one authored, effective or derived snapshot. Separate snapshots use separate blocks/files, linked by existing ModelCIF data groups and protocol steps. Model-specific payloads refer to ma_model_list through model_num; a model-free zero-body extension can use entry scope.
+;
+_category.id ma_annotation_context
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_annotation_context.entry_id'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_annotation_context.entry_id
+_item_description.description
+;
+Entry containing the annotation snapshot.
+;
+_item.name '_ma_annotation_context.entry_id'
+_item.category_id ma_annotation_context
+_item.mandatory_code yes
+_item_type.code code
+_item_linked.child_name '_ma_annotation_context.entry_id'
+_item_linked.parent_name '_entry.id'
+save_
+
+save__ma_annotation_context.data_id
+_item_description.description
+;
+Annotation data artifact, distinct from the coordinate artifact. Use ma_data content_type other and describe the annotations.
+;
+_item.name '_ma_annotation_context.data_id'
+_item.category_id ma_annotation_context
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_annotation_context.data_id'
+_item_linked.parent_name '_ma_data.id'
+save_
+
+save__ma_annotation_context.stage
+_item_description.description
+;
+Authored request, effective values consumed by software after preprocessing/default generation, or derived annotation output.
+;
+_item.name '_ma_annotation_context.stage'
+_item.category_id ma_annotation_context
+_item.mandatory_code yes
+_item_type.code code
+loop_
+_item_enumeration.value
+authored
+effective
+derived
+save_
+
+save__ma_annotation_context.required_for_execution
+_item_description.description
+;
+If True, consumers must understand and resolve every supplied input condition and its referenced profile before execution. Preserving bytes alone is insufficient. This flag does not claim output satisfaction.
+;
+_item.name '_ma_annotation_context.required_for_execution'
+_item.category_id ma_annotation_context
+_item.mandatory_code yes
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__ma_annotation_context.profile_uri
+_item_description.description
+;
+Resolvable version-specific specification of scientific algorithms, partner contexts, tokenization and other execution choices not fixed by individual dictionary items. Must not redefine dictionary meanings. If required meaning is unavailable, execution fails explicitly.
+;
+_item.name '_ma_annotation_context.profile_uri'
+_item.category_id ma_annotation_context
+_item.mandatory_code no
+_item_type.code line
+save_
+
+save__ma_annotation_context.details
+_item_description.description
+;
+Additional annotation preparation or interpretation details.
+;
+_item.name '_ma_annotation_context.details'
+_item.category_id ma_annotation_context
+_item.mandatory_code no
+_item_type.code text
+save_
+
+save__atom_site.ma_atom_array_index
+_item_description.description
+;
+Saved zero-based atom-array index, unique within pdbx_PDB_model_num. Annotation idx0/idx1 refer to this value in the same model, never to the current row number. Required for indexed annotations; retain or consistently remap it when rows are reordered, filtered or copied.
+;
+_item.name '_atom_site.ma_atom_array_index'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save__atom_site.ma_token_id
+_item_description.description
+;
+Token membership label, unique per token within the model; all member atoms carry the same label. Required when token-level annotations or token offsets are exchanged. The preprocessing profile identifies the tokenizer.
+;
+_item.name '_atom_site.ma_token_id'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+save_
+
+save__atom_site.ma_molecule_id
+_item_description.description
+;
+Molecule membership label within the model. Required when molecule-level annotations or molecule-scoped index groups are exchanged. Every token belongs to one molecule.
+;
+_item.name '_atom_site.ma_molecule_id'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+save_
+
+save__atom_site.ma_token_index
+_item_description.description
+;
+Integer token offset shared by all atoms of a token. For index-group conditioning, differences are meaningful only inside the same model, molecule and index group. Origins are arbitrary and offsets unique within that scope.
+;
+_item.name '_atom_site.ma_token_index'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save__atom_site.ma_annotation_expsegmin_1_residue
+_item_description.description
+;
+Minimum realized residue count for an expandable input segment marker; -1 means this residue is not a segment marker. Active bounds must be nonnegative and paired with expsegmax. Marker residues describe algorithmic input positions, not extra experimentally observed residues; their marker status and handling must be retained.
+;
+_item.name '_atom_site.ma_annotation_expsegmin_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save__atom_site.ma_annotation_expsegmax_1_residue
+_item_description.description
+;
+Maximum realized residue count for an expandable input segment marker; -1 means inactive. An active maximum must be at least the corresponding minimum. Zero permits deletion. These input bounds do not assert an output realization.
+;
+_item.name '_atom_site.ma_annotation_expsegmax_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save__atom_site.ma_atomize
+_item_description.description
+;
+Per-atom request to treat its residue atomistically. True requests atomistic treatment; False requests the declared polymer tokenization. Effective files materialize the resulting token membership and the structure-dependent default. This flag alone does not define a tokenizer.
+;
+_item.name '_atom_site.ma_atomize'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_sequence_1_residue
+_item_description.description
+;
+Requested residue component identity, broadcast over all atoms of the residue. <M> means no identity request; a different string must identify a chem_comp record. The reference residue identity is not itself a condition. Explicit component probabilities must agree with an exact identity.
+;
+_item.name '_atom_site.ma_condition_sequence_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code line
+save_
+
+save_ma_condition_coordinate_1_atom
+_category.description
+;
+Absolute Cartesian coordinate target in angstroms in the coordinate frame of the selected model. val0, val1 and val2 are x, y and z. A target is a complete finite triple; three inapplicable values mean no target. Partial triples and infinities are invalid. These are values, not a mask over atom_site coordinates. Body order 1; semantic level atom. Indices identify atoms; broadcasts retain the stated level. Composite model/index reference rules are defined in the accompanying contract.
+;
+_category.id ma_condition_coordinate_1_atom
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_condition_coordinate_1_atom.model_num'
+'_ma_condition_coordinate_1_atom.idx0'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_condition_coordinate_1_atom.model_num
+_item_description.description
+;
+Model containing all indexed atoms in this row. Required even for a single model.
+;
+_item.name '_ma_condition_coordinate_1_atom.model_num'
+_item.category_id ma_condition_coordinate_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_coordinate_1_atom.model_num'
+_item_linked.parent_name '_ma_model_list.ordinal_id'
+save_
+
+save__ma_condition_coordinate_1_atom.idx0
+_item_description.description
+;
+Saved atom-array index of operand 0. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_coordinate_1_atom.idx0'
+_item.category_id ma_condition_coordinate_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_coordinate_1_atom.idx0'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_coordinate_1_atom.val0
+_item_description.description
+;
+Absolute Cartesian coordinate target in angstroms in the coordinate frame of the selected model. val0, val1 and val2 are x, y and z. A target is a complete finite triple; three inapplicable values mean no target. Partial triples and infinities are invalid. These are values, not a mask over atom_site coordinates. This item is the x component.
+;
+_item.name '_ma_condition_coordinate_1_atom.val0'
+_item.category_id ma_condition_coordinate_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_condition_coordinate_1_atom.val1
+_item_description.description
+;
+Absolute Cartesian coordinate target in angstroms in the coordinate frame of the selected model. val0, val1 and val2 are x, y and z. A target is a complete finite triple; three inapplicable values mean no target. Partial triples and infinities are invalid. These are values, not a mask over atom_site coordinates. This item is the y component.
+;
+_item.name '_ma_condition_coordinate_1_atom.val1'
+_item.category_id ma_condition_coordinate_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_condition_coordinate_1_atom.val2
+_item_description.description
+;
+Absolute Cartesian coordinate target in angstroms in the coordinate frame of the selected model. val0, val1 and val2 are x, y and z. A target is a complete finite triple; three inapplicable values mean no target. Partial triples and infinities are invalid. These are values, not a mask over atom_site coordinates. This item is the z component.
+;
+_item.name '_ma_condition_coordinate_1_atom.val2'
+_item.category_id ma_condition_coordinate_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__atom_site.ma_condition_index_1_residue
+_item_description.description
+;
+Residue-level indexed-status request, broadcast per residue. True retains the declared relative token offsets; False leaves placement to the specified insertion policy. Effective files materialize the library default True when consumed. Membership, offsets and model scope are separate from this boolean.
+;
+_item.name '_atom_site.ma_condition_index_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_n_terminus_1_residue
+_item_description.description
+;
+Residue-level N-terminal condition, broadcast per residue. True requests terminal status. False is inactive in the inspected condition API and does not assert a nonterminal constraint. Structure-dependent defaults must be materialized in effective files.
+;
+_item.name '_atom_site.ma_condition_n_terminus_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_c_terminus_1_residue
+_item_description.description
+;
+Residue-level C-terminal condition, broadcast per residue. True requests terminal status. False is inactive in the inspected condition API and does not assert a nonterminal constraint. Structure-dependent defaults must be materialized in effective files.
+;
+_item.name '_atom_site.ma_condition_c_terminus_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save_ma_condition_chain_2_chain
+_category.description
+;
+Symmetric relation between the chain instances containing the two atom indices. True requests the same chain; False is inactive under the inherited boolean mask and must not be interpreted as a different-chain request. Omission is unspecified. Atom-pair broadcasts that refer to the same chain pair must agree. A declared profile must distinguish requests from inferred same-chain defaults. Body order 2; semantic level chain. Indices identify atoms; broadcasts retain the stated level. Composite model/index reference rules are defined in the accompanying contract.
+;
+_category.id ma_condition_chain_2_chain
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_condition_chain_2_chain.model_num'
+'_ma_condition_chain_2_chain.idx0'
+'_ma_condition_chain_2_chain.idx1'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_condition_chain_2_chain.model_num
+_item_description.description
+;
+Model containing all indexed atoms in this row. Required even for a single model.
+;
+_item.name '_ma_condition_chain_2_chain.model_num'
+_item.category_id ma_condition_chain_2_chain
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_chain_2_chain.model_num'
+_item_linked.parent_name '_ma_model_list.ordinal_id'
+save_
+
+save__ma_condition_chain_2_chain.idx0
+_item_description.description
+;
+Saved atom-array index of operand 0. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_chain_2_chain.idx0'
+_item.category_id ma_condition_chain_2_chain
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_chain_2_chain.idx0'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_chain_2_chain.idx1
+_item_description.description
+;
+Saved atom-array index of operand 1. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_chain_2_chain.idx1'
+_item.category_id ma_condition_chain_2_chain
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_chain_2_chain.idx1'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_chain_2_chain.val0
+_item_description.description
+;
+Symmetric relation between the chain instances containing the two atom indices. True requests the same chain; False is inactive under the inherited boolean mask and must not be interpreted as a different-chain request. Omission is unspecified. Atom-pair broadcasts that refer to the same chain pair must agree. A declared profile must distinguish requests from inferred same-chain defaults.
+;
+_item.name '_ma_condition_chain_2_chain.val0'
+_item.category_id ma_condition_chain_2_chain
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_hotspot_1_atom
+_item_description.description
+;
+Per-atom interaction-hotspot request. True requests a hotspot; False is inactive, not an anti-hotspot request. The referenced execution profile must define the interaction partner or context and satisfaction criterion.
+;
+_item.name '_atom_site.ma_condition_hotspot_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_rasa_binned_1_atom
+_item_description.description
+;
+Requested relative solvent accessibility bin: 0 inactive, 1 buried, 2 intermediate, 3 exposed. The profile must fix radii, normalization, probe, algorithm and numeric bin boundaries. These names and codes alone do not define a portable measurement.
+;
+_item.name '_atom_site.ma_condition_rasa_binned_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+3
+save_
+
+save__atom_site.ma_condition_hbond_1_atom
+_item_description.description
+;
+Requested hydrogen-bond role: 0 inactive, 1 donor, 2 acceptor, 3 both. The profile must define partner/context and the geometric or chemical criterion.
+;
+_item.name '_atom_site.ma_condition_hbond_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+3
+save_
+
+save__atom_site.ma_condition_pistack_1_atom
+_item_description.description
+;
+Pi-stacking request. True requests the interaction; False is inactive. The profile must define partner/context and the interaction criterion.
+;
+_item.name '_atom_site.ma_condition_pistack_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_pication_1_atom
+_item_description.description
+;
+Requested pi-cation role: 0 inactive, 1 aromatic, 2 cation, 3 both. The profile must define partner/context and the interaction criterion.
+;
+_item.name '_atom_site.ma_condition_pication_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+3
+save_
+
+save__atom_site.ma_condition_saltbridge_1_atom
+_item_description.description
+;
+Requested salt-bridge role: 0 inactive, 1 positive, 2 negative. The profile must define partner/context and the interaction criterion.
+;
+_item.name '_atom_site.ma_condition_saltbridge_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+save_
+
+save__atom_site.ma_condition_hydrophobic_1_atom
+_item_description.description
+;
+Hydrophobic-contact request. True requests the interaction; False is inactive. The profile must define partner/context and the contact criterion.
+;
+_item.name '_atom_site.ma_condition_hydrophobic_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save__atom_site.ma_condition_metal_coord_1_atom
+_item_description.description
+;
+Requested metal-coordination role: 0 inactive, 1 metal, 2 coordinating. The profile must define partner/context and the coordination criterion.
+;
+_item.name '_atom_site.ma_condition_metal_coord_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+save_
+
+save__atom_site.ma_condition_secondary_structure_1_residue
+_item_description.description
+;
+Residue-level secondary-structure code: 0 inactive, 1 helix (DSSP H/G/I), 2 sheet (E/B), 3 loop (T/S/C/P), 4 non-protein or assignment failure. Code 4 preserves the source distinction from an ordinary loop but does not distinguish non-protein from assignment failure. The profile must identify assignment method/version and handling of code 4.
+;
+_item.name '_atom_site.ma_condition_secondary_structure_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+3
+4
+save_
+
+save__atom_site.ma_condition_index_group_1_token
+_item_description.description
+;
+Integer equivalence class of known token-index offsets, broadcast per token. The key is (model, molecule, group), not the integer alone. Effective files supply token membership and token_index; differences inside a group are meaningful, differences between groups are unspecified. Group labels may be renamed consistently.
+;
+_item.name '_atom_site.ma_condition_index_group_1_token'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save__atom_site.ma_condition_cath_label_1_residue
+_item_description.description
+;
+Requested CATH classification label, broadcast per residue. x.x.x.x is inactive. The execution profile must specify the CATH release, hierarchy level and how residue labels map to domains.
+;
+_item.name '_atom_site.ma_condition_cath_label_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code line
+save_
+
+save_ma_condition_InternalCoordinate_1_atom
+_category.description
+;
+Cartesian XYZ targets in angstroms local to a positive CoordinateGroup. These are not bond-angle or torsion coordinates. A group may rotate and translate as a whole. Every member of a positive group must have a complete finite triple; members outside positive groups have no internal target. Body order 1; semantic level atom. Indices identify atoms; broadcasts retain the stated level. Composite model/index reference rules are defined in the accompanying contract.
+;
+_category.id ma_condition_InternalCoordinate_1_atom
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_condition_InternalCoordinate_1_atom.model_num'
+'_ma_condition_InternalCoordinate_1_atom.idx0'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_condition_InternalCoordinate_1_atom.model_num
+_item_description.description
+;
+Model containing all indexed atoms in this row. Required even for a single model.
+;
+_item.name '_ma_condition_InternalCoordinate_1_atom.model_num'
+_item.category_id ma_condition_InternalCoordinate_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_InternalCoordinate_1_atom.model_num'
+_item_linked.parent_name '_ma_model_list.ordinal_id'
+save_
+
+save__ma_condition_InternalCoordinate_1_atom.idx0
+_item_description.description
+;
+Saved atom-array index of operand 0. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_InternalCoordinate_1_atom.idx0'
+_item.category_id ma_condition_InternalCoordinate_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_InternalCoordinate_1_atom.idx0'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_InternalCoordinate_1_atom.val0
+_item_description.description
+;
+Cartesian XYZ targets in angstroms local to a positive CoordinateGroup. These are not bond-angle or torsion coordinates. A group may rotate and translate as a whole. Every member of a positive group must have a complete finite triple; members outside positive groups have no internal target. This item is the x component.
+;
+_item.name '_ma_condition_InternalCoordinate_1_atom.val0'
+_item.category_id ma_condition_InternalCoordinate_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_condition_InternalCoordinate_1_atom.val1
+_item_description.description
+;
+Cartesian XYZ targets in angstroms local to a positive CoordinateGroup. These are not bond-angle or torsion coordinates. A group may rotate and translate as a whole. Every member of a positive group must have a complete finite triple; members outside positive groups have no internal target. This item is the y component.
+;
+_item.name '_ma_condition_InternalCoordinate_1_atom.val1'
+_item.category_id ma_condition_InternalCoordinate_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_condition_InternalCoordinate_1_atom.val2
+_item_description.description
+;
+Cartesian XYZ targets in angstroms local to a positive CoordinateGroup. These are not bond-angle or torsion coordinates. A group may rotate and translate as a whole. Every member of a positive group must have a complete finite triple; members outside positive groups have no internal target. This item is the z component.
+;
+_item.name '_ma_condition_InternalCoordinate_1_atom.val2'
+_item.category_id ma_condition_InternalCoordinate_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save_ma_condition_ChainCentroid_1_atom
+_category.description
+;
+Saved centroid XYZ target in angstroms in the model Cartesian frame, stored per atom. The source featurizer uses an unweighted mean of selected atom targets and can add noise. Preserve saved values, selected contributing atoms and preprocessing provenance; do not recompute away noise or substitute a center of mass. Body order 1; semantic level atom. Indices identify atoms; broadcasts retain the stated level. Composite model/index reference rules are defined in the accompanying contract.
+;
+_category.id ma_condition_ChainCentroid_1_atom
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_condition_ChainCentroid_1_atom.model_num'
+'_ma_condition_ChainCentroid_1_atom.idx0'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_condition_ChainCentroid_1_atom.model_num
+_item_description.description
+;
+Model containing all indexed atoms in this row. Required even for a single model.
+;
+_item.name '_ma_condition_ChainCentroid_1_atom.model_num'
+_item.category_id ma_condition_ChainCentroid_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_ChainCentroid_1_atom.model_num'
+_item_linked.parent_name '_ma_model_list.ordinal_id'
+save_
+
+save__ma_condition_ChainCentroid_1_atom.idx0
+_item_description.description
+;
+Saved atom-array index of operand 0. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_ChainCentroid_1_atom.idx0'
+_item.category_id ma_condition_ChainCentroid_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_ChainCentroid_1_atom.idx0'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_ChainCentroid_1_atom.val0
+_item_description.description
+;
+Saved centroid XYZ target in angstroms in the model Cartesian frame, stored per atom. The source featurizer uses an unweighted mean of selected atom targets and can add noise. Preserve saved values, selected contributing atoms and preprocessing provenance; do not recompute away noise or substitute a center of mass. This item is the x component.
+;
+_item.name '_ma_condition_ChainCentroid_1_atom.val0'
+_item.category_id ma_condition_ChainCentroid_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_condition_ChainCentroid_1_atom.val1
+_item_description.description
+;
+Saved centroid XYZ target in angstroms in the model Cartesian frame, stored per atom. The source featurizer uses an unweighted mean of selected atom targets and can add noise. Preserve saved values, selected contributing atoms and preprocessing provenance; do not recompute away noise or substitute a center of mass. This item is the y component.
+;
+_item.name '_ma_condition_ChainCentroid_1_atom.val1'
+_item.category_id ma_condition_ChainCentroid_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_condition_ChainCentroid_1_atom.val2
+_item_description.description
+;
+Saved centroid XYZ target in angstroms in the model Cartesian frame, stored per atom. The source featurizer uses an unweighted mean of selected atom targets and can add noise. Preserve saved values, selected contributing atoms and preprocessing provenance; do not recompute away noise or substitute a center of mass. This item is the z component.
+;
+_item.name '_ma_condition_ChainCentroid_1_atom.val2'
+_item.category_id ma_condition_ChainCentroid_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__atom_site.ma_condition_CoordinateGroup_1_atom
+_item_description.description
+;
+Coordinate condition membership: -1 no coordinate condition; 0 absolute target in condition_coordinate; positive integers independently placeable rigid groups with InternalCoordinate targets. Positive IDs are scoped to the model. All group members need finite local targets. CoordinateGroup 0 and absolute-target presence must agree. Whole-group renaming preserves meaning; membership edits require revalidation.
+;
+_item.name '_atom_site.ma_condition_CoordinateGroup_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save_ma_condition_basepair_2_residue
+_category.description
+;
+Symmetric residue-pair condition carried by atom indices. The source enum has 0 unspecified, 1 paired, 2 explicitly unpaired. Required execution needs a versioned profile that defines interpretation. The inspected RFD4 pipeline treats every stored row as positive; therefore rows with 0 or 2 cannot be assumed executable there. Importers must report that ambiguity instead of silently converting it. Body order 2; semantic level residue. Indices identify atoms; broadcasts retain the stated level. Composite model/index reference rules are defined in the accompanying contract.
+;
+_category.id ma_condition_basepair_2_residue
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_condition_basepair_2_residue.model_num'
+'_ma_condition_basepair_2_residue.idx0'
+'_ma_condition_basepair_2_residue.idx1'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_condition_basepair_2_residue.model_num
+_item_description.description
+;
+Model containing all indexed atoms in this row. Required even for a single model.
+;
+_item.name '_ma_condition_basepair_2_residue.model_num'
+_item.category_id ma_condition_basepair_2_residue
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_basepair_2_residue.model_num'
+_item_linked.parent_name '_ma_model_list.ordinal_id'
+save_
+
+save__ma_condition_basepair_2_residue.idx0
+_item_description.description
+;
+Saved atom-array index of operand 0. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_basepair_2_residue.idx0'
+_item.category_id ma_condition_basepair_2_residue
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_basepair_2_residue.idx0'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_basepair_2_residue.idx1
+_item_description.description
+;
+Saved atom-array index of operand 1. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_condition_basepair_2_residue.idx1'
+_item.category_id ma_condition_basepair_2_residue
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_condition_basepair_2_residue.idx1'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_condition_basepair_2_residue.val0
+_item_description.description
+;
+Symmetric residue-pair condition carried by atom indices. The source enum has 0 unspecified, 1 paired, 2 explicitly unpaired. Required execution needs a versioned profile that defines interpretation. The inspected RFD4 pipeline treats every stored row as positive; therefore rows with 0 or 2 cannot be assumed executable there. Importers must report that ambiguity instead of silently converting it.
+;
+_item.name '_ma_condition_basepair_2_residue.val0'
+_item.category_id ma_condition_basepair_2_residue
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+save_
+
+save__atom_site.ma_condition_na_ss_state_1_residue
+_item_description.description
+;
+Residue-level nucleic structural state: 0 inactive, 1 paired, 2 explicitly unpaired. This is a one-body state, not a pair endpoint list. An execution profile must define its expansion into pair constraints and reject conflicts with explicit pair requests.
+;
+_item.name '_atom_site.ma_condition_na_ss_state_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+loop_
+_item_enumeration.value
+0
+1
+2
+save_
+
+save__atom_site.ma_annotation_src_coordinate_conditioned_region_1_atom
+_item_description.description
+;
+Local source label for the coordinate-conditioned region. A literal quoted period is the source inactive sentinel; it is distinct from a CIF null. A short label is not a global atom or artifact identity. Exact correspondence requires a declared source mapping in the execution profile and ModelCIF data/file provenance.
+;
+_item.name '_atom_site.ma_annotation_src_coordinate_conditioned_region_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code line
+save_
+
+save__atom_site.ma_annotation_src_component_1_atom
+_item_description.description
+;
+Local label for the source component. A literal quoted period means unassigned and is distinct from a CIF null. It does not identify a chem_comp chemical component or a globally unique source artifact. Resolve provenance through declared data/file records and a source mapping.
+;
+_item.name '_atom_site.ma_annotation_src_component_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code line
+save_
+
+save__atom_site.ma_annotation_src_index_group_1_atom
+_item_description.description
+;
+Original index-group label for an unindexed insertion; -1 means not mapped. Its source context must be recorded before it can identify an external group. Preserve the numeric payload without inferring correspondence from the number alone.
+;
+_item.name '_atom_site.ma_annotation_src_index_group_1_atom'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code int
+save_
+
+save__atom_site.ma_is_unindexed_insertion
+_item_description.description
+;
+Per-atom derived flag identifying an output location mapped from an unindexed in-context input token. True marks an insertion target and False does not. Full input/output correspondence needs source identity and producing protocol provenance.
+;
+_item.name '_atom_site.ma_is_unindexed_insertion'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code code
+loop_
+_item_enumeration.value
+True
+False
+save_
+
+save_ma_annotation_coords_with_insertion_1_atom
+_category.description
+;
+Derived reference XYZ in angstroms: absolute targets plus group-local targets superposed into the generated model frame. Missing targets are inapplicable. This is saved reference geometry, not a quality score; record the producing protocol and use existing ModelCIF QA categories for evaluated RMSD. Body order 1; semantic level atom. Indices identify atoms; broadcasts retain the stated level. Composite model/index reference rules are defined in the accompanying contract.
+;
+_category.id ma_annotation_coords_with_insertion_1_atom
+_category.mandatory_code no
+loop_
+_category_key.name
+'_ma_annotation_coords_with_insertion_1_atom.model_num'
+'_ma_annotation_coords_with_insertion_1_atom.idx0'
+loop_
+_category_group.id
+inclusive_group
+ma_group
+save_
+
+save__ma_annotation_coords_with_insertion_1_atom.model_num
+_item_description.description
+;
+Model containing all indexed atoms in this row. Required even for a single model.
+;
+_item.name '_ma_annotation_coords_with_insertion_1_atom.model_num'
+_item.category_id ma_annotation_coords_with_insertion_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_annotation_coords_with_insertion_1_atom.model_num'
+_item_linked.parent_name '_ma_model_list.ordinal_id'
+save_
+
+save__ma_annotation_coords_with_insertion_1_atom.idx0
+_item_description.description
+;
+Saved atom-array index of operand 0. Resolve jointly with model_num to atom_site.ma_atom_array_index and pdbx_PDB_model_num.
+;
+_item.name '_ma_annotation_coords_with_insertion_1_atom.idx0'
+_item.category_id ma_annotation_coords_with_insertion_1_atom
+_item.mandatory_code yes
+_item_type.code int
+_item_linked.child_name '_ma_annotation_coords_with_insertion_1_atom.idx0'
+_item_linked.parent_name '_atom_site.ma_atom_array_index'
+save_
+
+save__ma_annotation_coords_with_insertion_1_atom.val0
+_item_description.description
+;
+Derived reference XYZ in angstroms: absolute targets plus group-local targets superposed into the generated model frame. Missing targets are inapplicable. This is saved reference geometry, not a quality score; record the producing protocol and use existing ModelCIF QA categories for evaluated RMSD. This item is the x component.
+;
+_item.name '_ma_annotation_coords_with_insertion_1_atom.val0'
+_item.category_id ma_annotation_coords_with_insertion_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_annotation_coords_with_insertion_1_atom.val1
+_item_description.description
+;
+Derived reference XYZ in angstroms: absolute targets plus group-local targets superposed into the generated model frame. Missing targets are inapplicable. This is saved reference geometry, not a quality score; record the producing protocol and use existing ModelCIF QA categories for evaluated RMSD. This item is the y component.
+;
+_item.name '_ma_annotation_coords_with_insertion_1_atom.val1'
+_item.category_id ma_annotation_coords_with_insertion_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__ma_annotation_coords_with_insertion_1_atom.val2
+_item_description.description
+;
+Derived reference XYZ in angstroms: absolute targets plus group-local targets superposed into the generated model frame. Missing targets are inapplicable. This is saved reference geometry, not a quality score; record the producing protocol and use existing ModelCIF QA categories for evaluated RMSD. This item is the z component.
+;
+_item.name '_ma_annotation_coords_with_insertion_1_atom.val2'
+_item.category_id ma_annotation_coords_with_insertion_1_atom
+_item.mandatory_code no
+_item_type.code float
+_item_units.code angstroms
+save_
+
+save__atom_site.ma_condition_sequence_probability_ALA_1_residue
+_item_description.description
+;
+Explicit probability for component ALA, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is ALA, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_ALA_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_ARG_1_residue
+_item_description.description
+;
+Explicit probability for component ARG, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is ARG, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_ARG_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_ASN_1_residue
+_item_description.description
+;
+Explicit probability for component ASN, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is ASN, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_ASN_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_ASP_1_residue
+_item_description.description
+;
+Explicit probability for component ASP, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is ASP, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_ASP_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_CYS_1_residue
+_item_description.description
+;
+Explicit probability for component CYS, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is CYS, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_CYS_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_GLN_1_residue
+_item_description.description
+;
+Explicit probability for component GLN, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is GLN, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_GLN_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_GLU_1_residue
+_item_description.description
+;
+Explicit probability for component GLU, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is GLU, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_GLU_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_GLY_1_residue
+_item_description.description
+;
+Explicit probability for component GLY, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is GLY, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_GLY_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_HIS_1_residue
+_item_description.description
+;
+Explicit probability for component HIS, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is HIS, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_HIS_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_ILE_1_residue
+_item_description.description
+;
+Explicit probability for component ILE, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is ILE, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_ILE_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_LEU_1_residue
+_item_description.description
+;
+Explicit probability for component LEU, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is LEU, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_LEU_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_LYS_1_residue
+_item_description.description
+;
+Explicit probability for component LYS, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is LYS, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_LYS_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_MET_1_residue
+_item_description.description
+;
+Explicit probability for component MET, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is MET, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_MET_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_PHE_1_residue
+_item_description.description
+;
+Explicit probability for component PHE, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is PHE, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_PHE_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_PRO_1_residue
+_item_description.description
+;
+Explicit probability for component PRO, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is PRO, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_PRO_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_SER_1_residue
+_item_description.description
+;
+Explicit probability for component SER, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is SER, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_SER_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_THR_1_residue
+_item_description.description
+;
+Explicit probability for component THR, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is THR, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_THR_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_TRP_1_residue
+_item_description.description
+;
+Explicit probability for component TRP, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is TRP, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_TRP_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_TYR_1_residue
+_item_description.description
+;
+Explicit probability for component TYR, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is TYR, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_TYR_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_VAL_1_residue
+_item_description.description
+;
+Explicit probability for component VAL, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is VAL, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_VAL_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_A_1_residue
+_item_description.description
+;
+Explicit probability for component A, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is A, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_A_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_C_1_residue
+_item_description.description
+;
+Explicit probability for component C, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is C, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_C_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_G_1_residue
+_item_description.description
+;
+Explicit probability for component G, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is G, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_G_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_U_1_residue
+_item_description.description
+;
+Explicit probability for component U, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is U, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_U_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_DA_1_residue
+_item_description.description
+;
+Explicit probability for component DA, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is DA, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_DA_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_DC_1_residue
+_item_description.description
+;
+Explicit probability for component DC, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is DC, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_DC_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_DG_1_residue
+_item_description.description
+;
+Explicit probability for component DG, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is DG, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_DG_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+save__atom_site.ma_condition_sequence_probability_DT_1_residue
+_item_description.description
+;
+Explicit probability for component DT, broadcast per residue. Finite values lie in [0,1]; zero excludes this component. A period means no supplied probability; a question mark means unknown and cannot be silently executed. Supplied probabilities sum to at most one; a complete distribution sums to one (tolerance 1e-6). Unspecified candidates may share remaining mass without implicit renormalization. Exact identity, if supplied, fixes a consistent one-hot distribution. The candidate identity is DT, not a private channel index. Referenced chemical components require chem_comp definitions.
+;
+_item.name '_atom_site.ma_condition_sequence_probability_DT_1_residue'
+_item.category_id atom_site
+_item.mandatory_code no
+_item_type.code float
+save_
+
+loop_
+_pdbx_item_linked_group.category_id
+_pdbx_item_linked_group.link_group_id
+_pdbx_item_linked_group.label
+_pdbx_item_linked_group.context
+_pdbx_item_linked_group.condition_id
+ma_condition_coordinate_1_atom 1 ma_condition_coordinate_1_atom:ma_model_list:1 . .
+ma_condition_coordinate_1_atom 2 ma_condition_coordinate_1_atom:atom_site:2 . .
+ma_condition_chain_2_chain 1 ma_condition_chain_2_chain:ma_model_list:1 . .
+ma_condition_chain_2_chain 2 ma_condition_chain_2_chain:atom_site:2 . .
+ma_condition_chain_2_chain 3 ma_condition_chain_2_chain:atom_site:3 . .
+ma_condition_InternalCoordinate_1_atom 1 ma_condition_InternalCoordinate_1_atom:ma_model_list:1 . .
+ma_condition_InternalCoordinate_1_atom 2 ma_condition_InternalCoordinate_1_atom:atom_site:2 . .
+ma_condition_ChainCentroid_1_atom 1 ma_condition_ChainCentroid_1_atom:ma_model_list:1 . .
+ma_condition_ChainCentroid_1_atom 2 ma_condition_ChainCentroid_1_atom:atom_site:2 . .
+ma_condition_basepair_2_residue 1 ma_condition_basepair_2_residue:ma_model_list:1 . .
+ma_condition_basepair_2_residue 2 ma_condition_basepair_2_residue:atom_site:2 . .
+ma_condition_basepair_2_residue 3 ma_condition_basepair_2_residue:atom_site:3 . .
+ma_annotation_coords_with_insertion_1_atom 1 ma_annotation_coords_with_insertion_1_atom:ma_model_list:1 . .
+ma_annotation_coords_with_insertion_1_atom 2 ma_annotation_coords_with_insertion_1_atom:atom_site:2 . .
+loop_
+_pdbx_item_linked_group_list.child_category_id
+_pdbx_item_linked_group_list.link_group_id
+_pdbx_item_linked_group_list.child_name
+_pdbx_item_linked_group_list.parent_name
+_pdbx_item_linked_group_list.parent_category_id
+ma_condition_coordinate_1_atom 1 '_ma_condition_coordinate_1_atom.model_num' '_ma_model_list.ordinal_id' ma_model_list
+ma_condition_coordinate_1_atom 2 '_ma_condition_coordinate_1_atom.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_coordinate_1_atom 2 '_ma_condition_coordinate_1_atom.idx0' '_atom_site.ma_atom_array_index' atom_site
+ma_condition_chain_2_chain 1 '_ma_condition_chain_2_chain.model_num' '_ma_model_list.ordinal_id' ma_model_list
+ma_condition_chain_2_chain 2 '_ma_condition_chain_2_chain.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_chain_2_chain 2 '_ma_condition_chain_2_chain.idx0' '_atom_site.ma_atom_array_index' atom_site
+ma_condition_chain_2_chain 3 '_ma_condition_chain_2_chain.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_chain_2_chain 3 '_ma_condition_chain_2_chain.idx1' '_atom_site.ma_atom_array_index' atom_site
+ma_condition_InternalCoordinate_1_atom 1 '_ma_condition_InternalCoordinate_1_atom.model_num' '_ma_model_list.ordinal_id' ma_model_list
+ma_condition_InternalCoordinate_1_atom 2 '_ma_condition_InternalCoordinate_1_atom.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_InternalCoordinate_1_atom 2 '_ma_condition_InternalCoordinate_1_atom.idx0' '_atom_site.ma_atom_array_index' atom_site
+ma_condition_ChainCentroid_1_atom 1 '_ma_condition_ChainCentroid_1_atom.model_num' '_ma_model_list.ordinal_id' ma_model_list
+ma_condition_ChainCentroid_1_atom 2 '_ma_condition_ChainCentroid_1_atom.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_ChainCentroid_1_atom 2 '_ma_condition_ChainCentroid_1_atom.idx0' '_atom_site.ma_atom_array_index' atom_site
+ma_condition_basepair_2_residue 1 '_ma_condition_basepair_2_residue.model_num' '_ma_model_list.ordinal_id' ma_model_list
+ma_condition_basepair_2_residue 2 '_ma_condition_basepair_2_residue.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_basepair_2_residue 2 '_ma_condition_basepair_2_residue.idx0' '_atom_site.ma_atom_array_index' atom_site
+ma_condition_basepair_2_residue 3 '_ma_condition_basepair_2_residue.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_condition_basepair_2_residue 3 '_ma_condition_basepair_2_residue.idx1' '_atom_site.ma_atom_array_index' atom_site
+ma_annotation_coords_with_insertion_1_atom 1 '_ma_annotation_coords_with_insertion_1_atom.model_num' '_ma_model_list.ordinal_id' ma_model_list
+ma_annotation_coords_with_insertion_1_atom 2 '_ma_annotation_coords_with_insertion_1_atom.model_num' '_atom_site.pdbx_PDB_model_num' atom_site
+ma_annotation_coords_with_insertion_1_atom 2 '_ma_annotation_coords_with_insertion_1_atom.idx0' '_atom_site.ma_atom_array_index' atom_site
