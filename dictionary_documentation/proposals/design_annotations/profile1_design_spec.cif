@@ -1,0 +1,169 @@
+data_design_input
+#
+# Profile 1: Minimal Design Specification (no QA scores required)
+# Two-residue peptide: residue A:1 conditioned as SER with coordinate targets
+# on CA and OG; residue A:2 unconditioned (UNK, '?' coordinates, omitted from
+# sparse condition tables).
+#
+_entry.id                                        design_input
+_struct.entry_id                                 design_input
+_struct.title                                    'Minimal design specification example (Profile 1)'
+_struct.pdbx_structure_determination_methodology computational
+#
+_audit_conform.dict_name       mmcif_ma.dic
+_audit_conform.dict_version    1.5.0
+_audit_conform.dict_location   https://raw.githubusercontent.com/ihmwg/ModelCIF/master/dist/mmcif_ma.dic
+#
+loop_
+_chem_comp.id
+_chem_comp.type
+SER 'L-peptide linking'
+UNK 'L-peptide linking'
+#
+loop_
+_atom_type.symbol
+C
+O
+#
+loop_
+_entity.id
+_entity.type
+_entity.src_method
+_entity.pdbx_description
+1 polymer syn 'Designed 2-residue test peptide'
+#
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+_entity_poly.pdbx_seq_one_letter_code_can
+1 'polypeptide(L)' A SX
+#
+loop_
+_entity_poly_seq.entity_id
+_entity_poly_seq.num
+_entity_poly_seq.mon_id
+1 1 SER
+1 2 UNK
+#
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+A 1
+#
+loop_
+_ma_data.id
+_ma_data.name
+_ma_data.content_type
+1 'Designed 2-residue peptide target sequence' target
+2 'Design specification coordinates and conditions' 'input structure'
+#
+loop_
+_ma_data_group.ordinal_id
+_ma_data_group.group_id
+_ma_data_group.data_id
+1 1 1
+2 2 2
+#
+loop_
+_ma_protocol_step.ordinal_id
+_ma_protocol_step.protocol_id
+_ma_protocol_step.step_id
+_ma_protocol_step.method_type
+_ma_protocol_step.step_name
+_ma_protocol_step.input_data_group_id
+_ma_protocol_step.output_data_group_id
+_ma_protocol_step.details
+1 1 1 other design_specification 1 2 'Unplaced design specification input'
+#
+loop_
+_ma_target_entity.entity_id
+_ma_target_entity.data_id
+_ma_target_entity.origin
+1 1 designed
+#
+loop_
+_ma_target_entity_instance.asym_id
+_ma_target_entity_instance.entity_id
+A 1
+#
+loop_
+_ma_model_list.ordinal_id
+_ma_model_list.model_name
+_ma_model_list.model_type
+_ma_model_list.model_type_other_details
+_ma_model_list.data_id
+1 design_input_spec Other 'Unplaced design specification input' 2
+#
+loop_
+_atom_site.id
+_atom_site.group_PDB
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.auth_asym_id
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_PDB_model_num
+1 ATOM C CA . SER A 1 1 A ? ? ? 0.0 ? 1
+2 ATOM O OG . SER A 1 1 A ? ? ? 0.0 ? 1
+3 ATOM C CA . UNK A 1 2 A ? ? ? 0.0 ? 1
+#
+loop_
+_ma_feature_list.feature_id
+_ma_feature_list.feature_type
+_ma_feature_list.entity_type
+_ma_feature_list.details
+1 'residue range' polymer 'Sequence-conditioned residue A:1'
+#
+loop_
+_ma_poly_residue_range_feature.ordinal_id
+_ma_poly_residue_range_feature.feature_id
+_ma_poly_residue_range_feature.label_asym_id
+_ma_poly_residue_range_feature.seq_id_begin
+_ma_poly_residue_range_feature.seq_id_end
+_ma_poly_residue_range_feature.atom_name_filter
+1 1 A 1 1 .
+#
+loop_
+_ma_ann_def.id
+_ma_ann_def.role
+_ma_ann_def.name
+_ma_ann_def.body_order
+_ma_ann_def.granularity
+_ma_ann_def.value_type
+_ma_ann_def.value_dim
+_ma_ann_def.unit
+_ma_ann_def.is_symmetric
+_ma_ann_def.default_semantics
+_ma_ann_def.enforcement
+1 condition sequence   1 residue seq_code 1 .        . unconditioned hard
+2 condition coordinate 1 atom    coord_3d 3 angstrom . unconditioned soft
+#
+loop_
+_ma_ann_feature.ordinal_id
+_ma_ann_feature.def_id
+_ma_ann_feature.model_id
+_ma_ann_feature.feature_id
+_ma_ann_feature.value
+1 1 . 1 SER
+#
+loop_
+_ma_ann_atom_coord.ordinal_id
+_ma_ann_atom_coord.def_id
+_ma_ann_atom_coord.model_id
+_ma_ann_atom_coord.atom_site_id
+_ma_ann_atom_coord.x
+_ma_ann_atom_coord.y
+_ma_ann_atom_coord.z
+_ma_ann_atom_coord.frame_group_id
+1 2 . 1 0.0 0.0 0.0 .
+2 2 . 2 2.0 0.0 0.0 .
+#

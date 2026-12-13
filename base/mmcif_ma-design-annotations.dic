@@ -1,0 +1,1372 @@
+########################################################
+## MODELCIF DESIGN CONDITIONING & ANNOTATION MODULE   ##
+########################################################
+# Draft extension component for ModelCIF WG review (v2 ER data model).
+# Adds range-based feature selectors extending MA_FEATURE_LIST and a
+# normalized metadata-driven annotation/conditioning layer (MA_ANN_*)
+# with zero new columns on ATOM_SITE.
+
+#####################################
+## MA_POLY_RESIDUE_RANGE_FEATURE   ##
+#####################################
+
+save_ma_poly_residue_range_feature
+    _category.description
+;              Data items in the MA_POLY_RESIDUE_RANGE_FEATURE category define
+               polymer residue features using inclusive contiguous sequence ranges
+               (and optional atom-name filters), avoiding per-residue or per-atom
+               repetition for domain, secondary-structure, motif, and framework
+               selections. Multiple rows sharing a feature_id represent the union
+               of those ranges.
+;
+    _category.id                  ma_poly_residue_range_feature
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_poly_residue_range_feature.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Three VHH framework ranges grouped under feature_id 1
+;
+;
+    loop_
+    _ma_poly_residue_range_feature.ordinal_id
+    _ma_poly_residue_range_feature.feature_id
+    _ma_poly_residue_range_feature.label_asym_id
+    _ma_poly_residue_range_feature.seq_id_begin
+    _ma_poly_residue_range_feature.seq_id_end
+    _ma_poly_residue_range_feature.atom_name_filter
+      1 1 H 1  25 .
+      2 1 H 39 55 .
+      3 1 H 66 75 .
+      4 2 A 10 25 'N,CA,C,O'
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_poly_residue_range_feature
+     save_
+
+save__ma_poly_residue_range_feature.ordinal_id
+    _item_description.description
+;     A unique identifier for the range entry.
+;
+    _item.name                  '_ma_poly_residue_range_feature.ordinal_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_poly_residue_range_feature.feature_id
+    _item_description.description
+;     An identifier for the feature.
+      This data item is a pointer to _ma_feature_list.feature_id in the
+      MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.feature_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_poly_residue_range_feature.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_poly_residue_range_feature.label_asym_id
+    _item_description.description
+;     An asym/strand identifier for the polymer residue range.
+      This data item is a pointer to _struct_asym.id in the STRUCT_ASYM category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.label_asym_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_poly_residue_range_feature.label_asym_id'
+    _item_linked.parent_name    '_struct_asym.id'
+     save_
+
+save__ma_poly_residue_range_feature.seq_id_begin
+    _item_description.description
+;     The leading residue sequence index (inclusive) of the polymer range.
+      This data item is a pointer to _entity_poly_seq.num in the
+      ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.seq_id_begin'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_poly_residue_range_feature.seq_id_begin'
+    _item_linked.parent_name    '_entity_poly_seq.num'
+     save_
+
+save__ma_poly_residue_range_feature.seq_id_end
+    _item_description.description
+;     The trailing residue sequence index (inclusive) of the polymer range.
+      Must be greater than or equal to seq_id_begin; equals seq_id_begin for a
+      single residue. This data item is a pointer to _entity_poly_seq.num in
+      the ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.seq_id_end'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_poly_residue_range_feature.seq_id_end'
+    _item_linked.parent_name    '_entity_poly_seq.num'
+     save_
+
+save__ma_poly_residue_range_feature.atom_name_filter
+    _item_description.description
+;     Optional comma-separated list of IUPAC atom names (e.g., 'CA' or
+      'N,CA,C,O') restricting selection within each residue of the range.
+      When omitted ('.'), all atoms in the residue range are selected.
+;
+    _item.name                  '_ma_poly_residue_range_feature.atom_name_filter'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+###########################
+## MA_ATOM_RANGE_FEATURE ##
+###########################
+
+save_ma_atom_range_feature
+    _category.description
+;              Data items in the MA_ATOM_RANGE_FEATURE category define atom
+               features as inclusive contiguous spans of _atom_site.id values
+               within a single model. Multiple rows sharing a feature_id
+               represent the union of those spans.
+;
+    _category.id                  ma_atom_range_feature
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_atom_range_feature.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Contiguous atom span selection
+;
+;
+    loop_
+    _ma_atom_range_feature.ordinal_id
+    _ma_atom_range_feature.feature_id
+    _ma_atom_range_feature.atom_id_begin
+    _ma_atom_range_feature.atom_id_end
+      1 3 600 999
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_atom_range_feature
+     save_
+
+save__ma_atom_range_feature.ordinal_id
+    _item_description.description
+;     A unique identifier for the atom range entry.
+;
+    _item.name                  '_ma_atom_range_feature.ordinal_id'
+    _item.category_id             ma_atom_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_atom_range_feature.feature_id
+    _item_description.description
+;     An identifier for the feature.
+      This data item is a pointer to _ma_feature_list.feature_id in the
+      MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_atom_range_feature.feature_id'
+    _item.category_id             ma_atom_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_atom_range_feature.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_atom_range_feature.atom_id_begin
+    _item_description.description
+;     The leading atom identifier (inclusive) of the contiguous atom span.
+      This data item is a pointer to _atom_site.id in the ATOM_SITE category.
+;
+    _item.name                  '_ma_atom_range_feature.atom_id_begin'
+    _item.category_id             ma_atom_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_atom_range_feature.atom_id_begin'
+    _item_linked.parent_name    '_atom_site.id'
+     save_
+
+save__ma_atom_range_feature.atom_id_end
+    _item_description.description
+;     The trailing atom identifier (inclusive) of the contiguous atom span.
+      This data item is a pointer to _atom_site.id in the ATOM_SITE category.
+;
+    _item.name                  '_ma_atom_range_feature.atom_id_end'
+    _item.category_id             ma_atom_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_atom_range_feature.atom_id_end'
+    _item_linked.parent_name    '_atom_site.id'
+     save_
+
+################
+## MA_ANN_DEF ##
+################
+
+save_ma_ann_def
+    _category.description
+;              Data items in the MA_ANN_DEF category define the semantic
+               metadata for design conditioning specifications (role='condition')
+               and observed or precomputed structural/biological annotations
+               (role='annotation'). Value assignments reference definitions in
+               this category and are stored sparsely in body-order-matched value
+               categories (ma_ann_system, ma_ann_feature, ma_ann_atom_coord,
+               ma_ann_atom_scalar, ma_ann_feature_pair, and ma_ann_atom_pair).
+;
+    _category.id                  ma_ann_def
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_def.id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Sequence and coordinate conditioning definitions
+;
+;
+    loop_
+    _ma_ann_def.id
+    _ma_ann_def.role
+    _ma_ann_def.name
+    _ma_ann_def.body_order
+    _ma_ann_def.granularity
+    _ma_ann_def.value_type
+    _ma_ann_def.value_dim
+    _ma_ann_def.unit
+    _ma_ann_def.is_symmetric
+    _ma_ann_def.default_semantics
+    _ma_ann_def.enforcement
+      1 condition sequence   1 residue seq_code 1 .        . unconditioned hard
+      2 condition coordinate 1 atom    coord_3d 3 angstrom . unconditioned soft
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_def
+     save_
+
+save__ma_ann_def.id
+    _item_description.description
+;     A unique identifier for the annotation or condition definition.
+;
+    _item.name                  '_ma_ann_def.id'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_def.role
+    _item_description.description
+;     Distinguishes generative design instructions ('condition') from factual
+      observed or precomputed structural/biological properties ('annotation').
+;
+    _item.name                  '_ma_ann_def.role'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+    'condition'   'design instruction or constraint supplied to a generative model'
+    'annotation'  'observed or precomputed structural/biological property of a structure'
+     save_
+
+save__ma_ann_def.name
+    _item_description.description
+;     Standardized name of the condition or annotation. Use 'other' with
+      _ma_ann_def.name_other_details for domain-specific extensions.
+;
+    _item.name                  '_ma_ann_def.name'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               line
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+    'symmetry'            'global point-group or helical symmetry specification'
+    'sequence'            'requested or annotated residue chemical identity'
+    'sequence_allow'      'allowed residue identities for sequence design'
+    'sequence_disallow'   'disallowed residue identities for sequence design'
+    'coordinate'          'target 3D Cartesian coordinates in global or rigid-body local frame'
+    'coordinate_source'   'reference template coordinate source for pinned rigid regions'
+    'hotspot'             'requested interface hotspot atom or residue'
+    'index'               'boolean indicating whether sequence positional indexing is supplied'
+    'secondary_structure' 'requested or observed secondary structure assignment'
+    'hbond_role'          'requested atomic hydrogen-bond donor/acceptor role'
+    'cath_label'          'CATH structural fold classification code'
+    'expandable_segment'  'inclusive [min, max] residue length bounds for an expandable placeholder residue'
+    'distance'            'pairwise target or observed distance (scalar or [min, max] interval)'
+    'hbond_pair'          'directed pairwise donor-to-acceptor hydrogen-bond request'
+    'sasa'                'solvent-accessible surface area'
+    'rsa'                 'relative solvent accessibility'
+    'cdr_region'          'antibody complementarity-determining region assignment'
+    'hbond_observed'      'observed directed donor-to-acceptor hydrogen bond'
+    'atomize'             'flag marking residues represented atomistically rather than per-residue'
+    'other'               'other condition or annotation specified in name_other_details'
+     save_
+
+save__ma_ann_def.name_other_details
+    _item_description.description
+;     Custom name or details when _ma_ann_def.name is 'other'.
+;
+    _item.name                  '_ma_ann_def.name_other_details'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_def.body_order
+    _item_description.description
+;     Body order of the annotation or condition: 0 (system-wide), 1 (single
+      element or feature), 2 (pairwise), or higher in future extensions.
+;
+    _item.name                  '_ma_ann_def.body_order'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_def.granularity
+    _item_description.description
+;     Semantic structural level at which values are defined and evaluated.
+;
+    _item.name                  '_ma_ann_def.granularity'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    'system'
+    'entity_instance'
+    'residue'
+    'token'
+    'atom'
+    'feature'
+     save_
+
+save__ma_ann_def.value_type
+    _item_description.description
+;     Logical value type for rows referencing this definition.
+;
+    _item.name                  '_ma_ann_def.value_type'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    'boolean'
+    'integer'
+    'float'
+    'string'
+    'enum'
+    'seq_code'
+    'int_range'
+    'float_range'
+    'coord_3d'
+    'vector_float'
+    'vector_int'
+    'other'
+     save_
+
+save__ma_ann_def.value_dim
+    _item_description.description
+;     Number of value components (e.g., 1 for scalar, 2 for interval, 3 for coord_3d).
+;
+    _item.name                  '_ma_ann_def.value_dim'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               int
+     save_
+
+save__ma_ann_def.unit
+    _item_description.description
+;     Physical unit of stored numeric values (e.g., 'angstrom', 'degree', 'angstrom^2').
+;
+    _item.name                  '_ma_ann_def.unit'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_def.is_symmetric
+    _item_description.description
+;     For 2-body definitions, indicates whether (i, j) implies (j, i) ('yes')
+      or whether element ordering is semantically directed ('no').
+;
+    _item.name                  '_ma_ann_def.is_symmetric'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               ucode
+    loop_
+    _item_enumeration.value
+    'yes'
+    'no'
+     save_
+
+save__ma_ann_def.default_semantics
+    _item_description.description
+;     Interpretation of structural elements omitted from the sparse value tables.
+;
+    _item.name                  '_ma_ann_def.default_semantics'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+    'unconditioned'     'omitted elements have no condition applied'
+    'unspecified'       'omitted elements have unknown or uncomputed observed values'
+    'explicit_default'  'omitted elements take _ma_ann_def.default_value'
+     save_
+
+save__ma_ann_def.default_value
+    _item_description.description
+;     Explicit default value assumed for omitted elements when
+      _ma_ann_def.default_semantics is 'explicit_default'.
+;
+    _item.name                  '_ma_ann_def.default_value'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_def.enforcement
+    _item_description.description
+;     For role='condition', describes whether the condition is strictly enforced
+      ('hard'), softly biased ('soft' / 'guidance'), or unspecified.
+;
+    _item.name                  '_ma_ann_def.enforcement'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    'hard'
+    'soft'
+    'guidance'
+    'unspecified'
+     save_
+
+save__ma_ann_def.software_group_id
+    _item_description.description
+;     Identifier for the software group that generated or computed this annotation.
+      This data item is a pointer to _ma_software_group.group_id in the
+      MA_SOFTWARE_GROUP category.
+;
+    _item.name                  '_ma_ann_def.software_group_id'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_def.software_group_id'
+    _item_linked.parent_name    '_ma_software_group.group_id'
+     save_
+
+save__ma_ann_def.data_id
+    _item_description.description
+;     Identifier for the associated dataset or protocol data artifact.
+      This data item is a pointer to _ma_data.id in the MA_DATA category.
+;
+    _item.name                  '_ma_ann_def.data_id'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_def.data_id'
+    _item_linked.parent_name    '_ma_data.id'
+     save_
+
+save__ma_ann_def.ontology_uri
+    _item_description.description
+;     Optional ontology IRI defining the controlled term for this annotation.
+;
+    _item.name                  '_ma_ann_def.ontology_uri'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_def.description
+    _item_description.description
+;     Human-readable definition, calculation convention, and interpretation rules.
+;
+    _item.name                  '_ma_ann_def.description'
+    _item.category_id             ma_ann_def
+    _item.mandatory_code          no
+    _item_type.code               text
+     save_
+
+###################
+## MA_ANN_SYSTEM ##
+###################
+
+save_ma_ann_system
+    _category.description
+;              Data items in the MA_ANN_SYSTEM category store 0-body (system-wide)
+               design condition or annotation values such as global symmetry.
+;
+    _category.id                  ma_ann_system
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_system.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - C3 point-group symmetry condition
+;
+;
+    loop_
+    _ma_ann_system.ordinal_id
+    _ma_ann_system.def_id
+    _ma_ann_system.model_id
+    _ma_ann_system.value
+      1 1 . C3
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_system
+     save_
+
+save__ma_ann_system.ordinal_id
+    _item_description.description
+;     A unique identifier for the system-level annotation row.
+;
+    _item.name                  '_ma_ann_system.ordinal_id'
+    _item.category_id             ma_ann_system
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_system.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category (must have body_order = 0).
+;
+    _item.name                  '_ma_ann_system.def_id'
+    _item.category_id             ma_ann_system
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_system.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_system.model_id
+    _item_description.description
+;     Optional model identifier. When omitted ('.'), applies entry-wide.
+      Pointer to _ma_model_list.ordinal_id in the MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_ann_system.model_id'
+    _item.category_id             ma_ann_system
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_system.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_ann_system.value
+    _item_description.description
+;     Scalar or string value for the system-level annotation.
+;
+    _item.name                  '_ma_ann_system.value'
+    _item.category_id             ma_ann_system
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_system.value_min
+    _item_description.description
+;     Optional lower numeric bound for interval-valued system annotations.
+;
+    _item.name                  '_ma_ann_system.value_min'
+    _item.category_id             ma_ann_system
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_system.value_max
+    _item_description.description
+;     Optional upper numeric bound for interval-valued system annotations.
+;
+    _item.name                  '_ma_ann_system.value_max'
+    _item.category_id             ma_ann_system
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+####################
+## MA_ANN_FEATURE ##
+####################
+
+save_ma_ann_feature
+    _category.description
+;              Data items in the MA_ANN_FEATURE category store sparse 1-body
+               design condition or annotation values scoped to reusable
+               structural features defined in MA_FEATURE_LIST (entity instances,
+               residue ranges, atom ranges, tokens, or individual atoms).
+;
+    _category.id                  ma_ann_feature
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_feature.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Sequence, hotspot, CATH label, and expandable-segment conditions
+;
+;
+    loop_
+    _ma_ann_feature.ordinal_id
+    _ma_ann_feature.def_id
+    _ma_ann_feature.model_id
+    _ma_ann_feature.feature_id
+    _ma_ann_feature.value
+    _ma_ann_feature.value_min
+    _ma_ann_feature.value_max
+      1 1 . 1 SER       .  .
+      2 2 . 7 YES       .  .
+      3 3 . 2 2.60.40.x .  .
+      4 4 . 6 .         12 21
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_feature
+     save_
+
+save__ma_ann_feature.ordinal_id
+    _item_description.description
+;     A unique identifier for the feature annotation row.
+;
+    _item.name                  '_ma_ann_feature.ordinal_id'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_feature.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category (must have body_order = 1).
+;
+    _item.name                  '_ma_ann_feature.def_id'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_feature.model_id
+    _item_description.description
+;     Optional model identifier. When omitted ('.'), applies entry-wide.
+      Pointer to _ma_model_list.ordinal_id in the MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_ann_feature.model_id'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_ann_feature.feature_id
+    _item_description.description
+;     Identifier for the structural feature targeted by this annotation.
+      Pointer to _ma_feature_list.feature_id in the MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_ann_feature.feature_id'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_ann_feature.value
+    _item_description.description
+;     Scalar, boolean ('YES'/'NO'), enum, string, or sequence code value.
+;
+    _item.name                  '_ma_ann_feature.value'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_feature.value_min
+    _item_description.description
+;     Optional lower numeric bound (e.g., minimum expandable segment length).
+;
+    _item.name                  '_ma_ann_feature.value_min'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_feature.value_max
+    _item_description.description
+;     Optional upper numeric bound (e.g., maximum expandable segment length).
+;
+    _item.name                  '_ma_ann_feature.value_max'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_feature.template_id
+    _item_description.description
+;     Optional pointer to _ma_template_details.template_id when coordinates or
+      reference geometry are inherited from a structural template rather than
+      enumerated per atom in MA_ANN_ATOM_COORD.
+;
+    _item.name                  '_ma_ann_feature.template_id'
+    _item.category_id             ma_ann_feature
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature.template_id'
+    _item_linked.parent_name    '_ma_template_details.template_id'
+     save_
+
+#######################
+## MA_ANN_ATOM_COORD ##
+#######################
+
+save_ma_ann_atom_coord
+    _category.description
+;              Data items in the MA_ANN_ATOM_COORD category store sparse,
+               native-float 3D Cartesian coordinate targets (or reference
+               coordinates) per atom, optionally scoped to a rigid-body local
+               frame via frame_group_id. Unconditioned atoms are omitted.
+;
+    _category.id                  ma_ann_atom_coord
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_atom_coord.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Global-frame and rigid-body group coordinate targets
+;
+;
+    loop_
+    _ma_ann_atom_coord.ordinal_id
+    _ma_ann_atom_coord.def_id
+    _ma_ann_atom_coord.model_id
+    _ma_ann_atom_coord.atom_site_id
+    _ma_ann_atom_coord.x
+    _ma_ann_atom_coord.y
+    _ma_ann_atom_coord.z
+    _ma_ann_atom_coord.frame_group_id
+      1 2 . 1 0.0 0.0 0.0 .
+      2 2 . 2 2.0 0.0 0.0 1
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_atom_coord
+     save_
+
+save__ma_ann_atom_coord.ordinal_id
+    _item_description.description
+;     A unique identifier for the atom coordinate annotation row.
+;
+    _item.name                  '_ma_ann_atom_coord.ordinal_id'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_atom_coord.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category (value_type='coord_3d').
+;
+    _item.name                  '_ma_ann_atom_coord.def_id'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_atom_coord.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_atom_coord.model_id
+    _item_description.description
+;     Optional model identifier. When omitted ('.'), applies entry-wide.
+      Pointer to _ma_model_list.ordinal_id in the MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_ann_atom_coord.model_id'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_atom_coord.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_ann_atom_coord.atom_site_id
+    _item_description.description
+;     Identifier of the conditioned or annotated atom.
+      Pointer to _atom_site.id in the ATOM_SITE category.
+;
+    _item.name                  '_ma_ann_atom_coord.atom_site_id'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_ann_atom_coord.atom_site_id'
+    _item_linked.parent_name    '_atom_site.id'
+     save_
+
+save__ma_ann_atom_coord.x
+    _item_description.description
+;     Target or reference x coordinate in Angstroms; use '?' if unconstrained.
+;
+    _item.name                  '_ma_ann_atom_coord.x'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+     save_
+
+save__ma_ann_atom_coord.y
+    _item_description.description
+;     Target or reference y coordinate in Angstroms; use '?' if unconstrained.
+;
+    _item.name                  '_ma_ann_atom_coord.y'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+     save_
+
+save__ma_ann_atom_coord.z
+    _item_description.description
+;     Target or reference z coordinate in Angstroms; use '?' if unconstrained.
+;
+    _item.name                  '_ma_ann_atom_coord.z'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+     save_
+
+save__ma_ann_atom_coord.frame_group_id
+    _item_description.description
+;     Optional rigid-body coordinate group identifier. When omitted ('.'),
+      (x, y, z) are fixed in the global structure coordinate frame. When set to
+      a positive integer k, atoms sharing k move together as a rigid body
+      preserving internal relative geometry.
+;
+    _item.name                  '_ma_ann_atom_coord.frame_group_id'
+    _item.category_id             ma_ann_atom_coord
+    _item.mandatory_code          no
+    _item_type.code               int
+     save_
+
+########################
+## MA_ANN_ATOM_SCALAR ##
+########################
+
+save_ma_ann_atom_scalar
+    _category.description
+;              Data items in the MA_ANN_ATOM_SCALAR category store direct
+               per-atom scalar annotation values for genuinely heterogeneous
+               atomic properties (e.g., per-atom SASA or partial charges) where
+               range compression via MA_ANN_FEATURE is not applicable.
+;
+    _category.id                  ma_ann_atom_scalar
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_atom_scalar.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Per-atom SASA annotation
+;
+;
+    loop_
+    _ma_ann_atom_scalar.ordinal_id
+    _ma_ann_atom_scalar.def_id
+    _ma_ann_atom_scalar.model_id
+    _ma_ann_atom_scalar.atom_site_id
+    _ma_ann_atom_scalar.value_num
+      1 5 1 1 12.4
+      2 5 1 2 28.9
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_atom_scalar
+     save_
+
+save__ma_ann_atom_scalar.ordinal_id
+    _item_description.description
+;     A unique identifier for the atom scalar annotation row.
+;
+    _item.name                  '_ma_ann_atom_scalar.ordinal_id'
+    _item.category_id             ma_ann_atom_scalar
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_atom_scalar.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category (must have body_order = 1).
+;
+    _item.name                  '_ma_ann_atom_scalar.def_id'
+    _item.category_id             ma_ann_atom_scalar
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_atom_scalar.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_atom_scalar.model_id
+    _item_description.description
+;     Optional model identifier. When omitted ('.'), applies entry-wide.
+      Pointer to _ma_model_list.ordinal_id in the MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_ann_atom_scalar.model_id'
+    _item.category_id             ma_ann_atom_scalar
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_atom_scalar.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_ann_atom_scalar.atom_site_id
+    _item_description.description
+;     Identifier of the annotated atom.
+      Pointer to _atom_site.id in the ATOM_SITE category.
+;
+    _item.name                  '_ma_ann_atom_scalar.atom_site_id'
+    _item.category_id             ma_ann_atom_scalar
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_ann_atom_scalar.atom_site_id'
+    _item_linked.parent_name    '_atom_site.id'
+     save_
+
+save__ma_ann_atom_scalar.value_num
+    _item_description.description
+;     Numeric scalar value for numeric definitions.
+;
+    _item.name                  '_ma_ann_atom_scalar.value_num'
+    _item.category_id             ma_ann_atom_scalar
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_atom_scalar.value_str
+    _item_description.description
+;     String, enum, or boolean ('YES'/'NO') value for non-numeric definitions.
+;
+    _item.name                  '_ma_ann_atom_scalar.value_str'
+    _item.category_id             ma_ann_atom_scalar
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+#########################
+## MA_ANN_FEATURE_PAIR ##
+#########################
+
+save_ma_ann_feature_pair
+    _category.description
+;              Data items in the MA_ANN_FEATURE_PAIR category store sparse 2-body
+               condition or annotation values between pairs of features defined
+               in MA_FEATURE_LIST (e.g., secondary-structure adjacency,
+               interface contacts, or token-pair relationships).
+;
+    _category.id                  ma_ann_feature_pair
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_feature_pair.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Pairwise distance interval between two features
+;
+;
+    loop_
+    _ma_ann_feature_pair.ordinal_id
+    _ma_ann_feature_pair.def_id
+    _ma_ann_feature_pair.model_id
+    _ma_ann_feature_pair.feature_id_1
+    _ma_ann_feature_pair.feature_id_2
+    _ma_ann_feature_pair.value
+    _ma_ann_feature_pair.value_min
+    _ma_ann_feature_pair.value_max
+      1 6 . 1 2 . 3.0 5.0
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_feature_pair
+     save_
+
+save__ma_ann_feature_pair.ordinal_id
+    _item_description.description
+;     A unique identifier for the feature-pair annotation row.
+;
+    _item.name                  '_ma_ann_feature_pair.ordinal_id'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_feature_pair.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category (must have body_order = 2).
+;
+    _item.name                  '_ma_ann_feature_pair.def_id'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature_pair.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_feature_pair.model_id
+    _item_description.description
+;     Optional model identifier. When omitted ('.'), applies entry-wide.
+      Pointer to _ma_model_list.ordinal_id in the MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_ann_feature_pair.model_id'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature_pair.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_ann_feature_pair.feature_id_1
+    _item_description.description
+;     Identifier of the first feature in the pair.
+      Pointer to _ma_feature_list.feature_id in the MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_ann_feature_pair.feature_id_1'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature_pair.feature_id_1'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_ann_feature_pair.feature_id_2
+    _item_description.description
+;     Identifier of the second feature in the pair.
+      Pointer to _ma_feature_list.feature_id in the MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_ann_feature_pair.feature_id_2'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_feature_pair.feature_id_2'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_ann_feature_pair.value
+    _item_description.description
+;     Scalar, boolean ('YES'/'NO'), enum, or string value for the feature pair.
+;
+    _item.name                  '_ma_ann_feature_pair.value'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_ann_feature_pair.value_min
+    _item_description.description
+;     Optional lower numeric bound for interval-valued feature-pair annotations.
+;
+    _item.name                  '_ma_ann_feature_pair.value_min'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_feature_pair.value_max
+    _item_description.description
+;     Optional upper numeric bound for interval-valued feature-pair annotations.
+;
+    _item.name                  '_ma_ann_feature_pair.value_max'
+    _item.category_id             ma_ann_feature_pair
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+######################
+## MA_ANN_ATOM_PAIR ##
+######################
+
+save_ma_ann_atom_pair
+    _category.description
+;              Data items in the MA_ANN_ATOM_PAIR category store sparse 2-body
+               condition or observed interaction values between pairs of atoms
+               (e.g., distance targets, directed donor-acceptor H-bonds, or
+               observed non-covalent interactions).
+;
+    _category.id                  ma_ann_atom_pair
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_atom_pair.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Pairwise atomic distance target of 3.5 Angstroms
+;
+;
+    loop_
+    _ma_ann_atom_pair.ordinal_id
+    _ma_ann_atom_pair.def_id
+    _ma_ann_atom_pair.model_id
+    _ma_ann_atom_pair.atom_site_id_1
+    _ma_ann_atom_pair.atom_site_id_2
+    _ma_ann_atom_pair.value_num
+      1 7 . 12 47 3.5
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_atom_pair
+     save_
+
+save__ma_ann_atom_pair.ordinal_id
+    _item_description.description
+;     A unique identifier for the atom-pair annotation row.
+;
+    _item.name                  '_ma_ann_atom_pair.ordinal_id'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_atom_pair.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category (must have body_order = 2).
+;
+    _item.name                  '_ma_ann_atom_pair.def_id'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_atom_pair.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_atom_pair.model_id
+    _item_description.description
+;     Optional model identifier. When omitted ('.'), applies entry-wide.
+      Pointer to _ma_model_list.ordinal_id in the MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_ann_atom_pair.model_id'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_atom_pair.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_ann_atom_pair.atom_site_id_1
+    _item_description.description
+;     Identifier of the first atom in the pair (donor for directed H-bonds).
+      Pointer to _atom_site.id in the ATOM_SITE category.
+;
+    _item.name                  '_ma_ann_atom_pair.atom_site_id_1'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_ann_atom_pair.atom_site_id_1'
+    _item_linked.parent_name    '_atom_site.id'
+     save_
+
+save__ma_ann_atom_pair.atom_site_id_2
+    _item_description.description
+;     Identifier of the second atom in the pair (acceptor for directed H-bonds).
+      Pointer to _atom_site.id in the ATOM_SITE category.
+;
+    _item.name                  '_ma_ann_atom_pair.atom_site_id_2'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_ann_atom_pair.atom_site_id_2'
+    _item_linked.parent_name    '_atom_site.id'
+     save_
+
+save__ma_ann_atom_pair.value_num
+    _item_description.description
+;     Scalar numeric value for the atom pair (e.g., target or observed distance).
+;
+    _item.name                  '_ma_ann_atom_pair.value_num'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_atom_pair.value_min
+    _item_description.description
+;     Optional lower numeric bound for interval-valued atom-pair constraints.
+;
+    _item.name                  '_ma_ann_atom_pair.value_min'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_atom_pair.value_max
+    _item_description.description
+;     Optional upper numeric bound for interval-valued atom-pair constraints.
+;
+    _item.name                  '_ma_ann_atom_pair.value_max'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          no
+    _item_type.code               float
+     save_
+
+save__ma_ann_atom_pair.value_str
+    _item_description.description
+;     Optional string, enum, or boolean ('YES'/'NO') value for the atom pair.
+;
+    _item.name                  '_ma_ann_atom_pair.value_str'
+    _item.category_id             ma_ann_atom_pair
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+########################
+## MA_ANN_METRIC_LINK ##
+########################
+
+save_ma_ann_metric_link
+    _category.description
+;              Data items in the MA_ANN_METRIC_LINK category optionally link
+               quality assessment metrics defined in MA_QA_METRIC to the design
+               condition or annotation definitions in MA_ANN_DEF that they
+               evaluate (e.g., adherence RMSD or sequence adherence).
+;
+    _category.id                  ma_ann_metric_link
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_ann_metric_link.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Linking coordinate target RMSD and sequence adherence metrics
+;
+;
+    loop_
+    _ma_ann_metric_link.ordinal_id
+    _ma_ann_metric_link.metric_id
+    _ma_ann_metric_link.def_id
+    _ma_ann_metric_link.relation_type
+      1 1 2 adherence
+      2 2 1 adherence
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+   _pdbx_category_context.type         CONTRIBUTED
+   _pdbx_category_context.category_id  ma_ann_metric_link
+     save_
+
+save__ma_ann_metric_link.ordinal_id
+    _item_description.description
+;     A unique identifier for the metric-to-annotation link.
+;
+    _item.name                  '_ma_ann_metric_link.ordinal_id'
+    _item.category_id             ma_ann_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_ann_metric_link.metric_id
+    _item_description.description
+;     Pointer to _ma_qa_metric.id in the MA_QA_METRIC category.
+;
+    _item.name                  '_ma_ann_metric_link.metric_id'
+    _item.category_id             ma_ann_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_metric_link.metric_id'
+    _item_linked.parent_name    '_ma_qa_metric.id'
+     save_
+
+save__ma_ann_metric_link.def_id
+    _item_description.description
+;     Pointer to _ma_ann_def.id in the MA_ANN_DEF category.
+;
+    _item.name                  '_ma_ann_metric_link.def_id'
+    _item.category_id             ma_ann_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_ann_metric_link.def_id'
+    _item_linked.parent_name    '_ma_ann_def.id'
+     save_
+
+save__ma_ann_metric_link.relation_type
+    _item_description.description
+;     Semantic relationship between the QA metric and the linked annotation definition.
+;
+    _item.name                  '_ma_ann_metric_link.relation_type'
+    _item.category_id             ma_ann_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    'adherence'
+    'violation'
+    'derived_from'
+    'other'
+     save_
+
