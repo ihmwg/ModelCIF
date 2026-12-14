@@ -1,7 +1,7 @@
 # Design Conditioning, Range Features, and Structural Annotations (v2 ER Proposal)
 
 **Status:** Draft extension component for ModelCIF Working Group review (released `mmcif_ma.dic` v1.4.9 is unchanged).  
-**Supersedes:** `#37` (v1 per-atom column layout), incorporating feedback from the ModelCIF Working Group (Sameer Velankar) and RosettaCommons `#fair-designs` (Simon Dürr, Ajasja Ljubetic).
+**Supersedes:** `#37` (v1 per-atom column layout), incorporating feedback from the ModelCIF Working Group and biomolecular design community.
 
 ## Key Design Changes from v1
 
