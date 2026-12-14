@@ -1,0 +1,186 @@
+data_multi_scorer_seq_only
+#
+# Profile 3: Sequence-Only / Metrics-Only Record (NO _atom_site category)
+# Demonstrates multi-oracle evaluation (AlphaFold3 + Boltz + Rosetta ddG)
+# and checksum-verified external PAE archives via _ma_entry_associated_files.
+#
+_entry.id                                        multi_scorer_seq_only
+_struct.entry_id                                 multi_scorer_seq_only
+_struct.title                                    'Sequence-only binder design with AF3, Boltz, and Rosetta metrics'
+_struct.pdbx_structure_determination_methodology computational
+#
+_audit_conform.dict_name       mmcif_ma.dic
+_audit_conform.dict_version    1.5.0
+_audit_conform.dict_location   https://raw.githubusercontent.com/ihmwg/ModelCIF/master/dist/mmcif_ma.dic
+#
+loop_
+_chem_comp.id
+_chem_comp.type
+MET 'L-peptide linking'
+THR 'L-peptide linking'
+TYR 'L-peptide linking'
+GLU 'L-peptide linking'
+GLN 'L-peptide linking'
+LEU 'L-peptide linking'
+#
+loop_
+_entity.id
+_entity.type
+_entity.src_method
+_entity.pdbx_description
+1 polymer syn 'Designed minibinder dn_PDL1_017'
+#
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+_entity_poly.pdbx_seq_one_letter_code_can
+1 'polypeptide(L)' A MTYEQLL
+#
+loop_
+_entity_poly_seq.entity_id
+_entity_poly_seq.num
+_entity_poly_seq.mon_id
+1 1 MET
+1 2 THR
+1 3 TYR
+1 4 GLU
+1 5 GLN
+1 6 LEU
+1 7 LEU
+#
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+A 1
+#
+loop_
+_software.pdbx_ordinal
+_software.name
+_software.classification
+_software.version
+_software.type
+1 AlphaFold3 'model building'   3.0.1 program
+2 Boltz      'model building'   2.0.0 program
+3 Rosetta    'model refinement' 3.14  program
+#
+loop_
+_ma_software_group.ordinal_id
+_ma_software_group.group_id
+_ma_software_group.software_id
+1 1 1
+2 2 2
+3 3 3
+#
+loop_
+_ma_data.id
+_ma_data.name
+_ma_data.content_type
+1 'Designed binder sequence' target
+2 'Multi-oracle evaluation metrics' 'model quality assessment scores'
+3 'Rosetta InterfaceAnalyzer ddG' 'energy estimate'
+#
+loop_
+_ma_data_group.ordinal_id
+_ma_data_group.group_id
+_ma_data_group.data_id
+1 1 1
+2 2 2
+3 2 3
+#
+loop_
+_ma_protocol_step.ordinal_id
+_ma_protocol_step.protocol_id
+_ma_protocol_step.step_id
+_ma_protocol_step.method_type
+_ma_protocol_step.step_name
+_ma_protocol_step.software_group_id
+_ma_protocol_step.input_data_group_id
+_ma_protocol_step.output_data_group_id
+_ma_protocol_step.details
+1 1 1 'structure validation' af3_boltz_rosetta_triage 1 1 2 'Sequence-only triage scores retained without saving intermediate coordinates'
+#
+loop_
+_ma_target_entity.entity_id
+_ma_target_entity.data_id
+_ma_target_entity.origin
+1 1 designed
+#
+loop_
+_ma_target_entity_instance.asym_id
+_ma_target_entity_instance.entity_id
+A 1
+#
+loop_
+_ma_model_list.ordinal_id
+_ma_model_list.model_name
+_ma_model_list.model_type
+_ma_model_list.data_id
+1 dn_PDL1_017 sequence 1
+#
+loop_
+_ma_feature_list.feature_id
+_ma_feature_list.feature_type
+_ma_feature_list.entity_type
+_ma_feature_list.details
+1 'residue range' polymer 'Full binder chain A:1-7 (sequence-only)'
+#
+loop_
+_ma_poly_residue_range_feature.ordinal_id
+_ma_poly_residue_range_feature.feature_id
+_ma_poly_residue_range_feature.label_asym_id
+_ma_poly_residue_range_feature.seq_id_begin
+_ma_poly_residue_range_feature.seq_id_end
+1 1 A 1 7
+#
+loop_
+_ma_qa_metric.id
+_ma_qa_metric.name
+_ma_qa_metric.type
+_ma_qa_metric.mode
+_ma_qa_metric.software_group_id
+_ma_qa_metric.data_id
+1 'AF3 binder pLDDT'   pLDDT  per-feature 1 2
+2 'Boltz binder pLDDT' pLDDT  per-feature 2 2
+3 'AF3 scRMSD'         scRMSD per-feature 1 2
+4 'Boltz scRMSD'       scRMSD per-feature 2 2
+#
+loop_
+_ma_qa_metric_feature.ordinal_id
+_ma_qa_metric_feature.model_id
+_ma_qa_metric_feature.feature_id
+_ma_qa_metric_feature.metric_id
+_ma_qa_metric_feature.metric_value
+1 1 1 1 91.400
+2 1 1 2 89.200
+3 1 1 3 0.840
+4 1 1 4 1.050
+#
+loop_
+_ma_energy_estimates.ordinal_id
+_ma_energy_estimates.energy_type
+_ma_energy_estimates.unit
+_ma_energy_estimates.details
+_ma_energy_estimates.data_id
+1 'binding free energy' kcal/mol 'Rosetta InterfaceAnalyzer ddG, beta_nov16' 3
+#
+loop_
+_ma_energy_estimates_value.ordinal_id
+_ma_energy_estimates_value.energy_estimates_id
+_ma_energy_estimates_value.model_id
+_ma_energy_estimates_value.feature_id
+_ma_energy_estimates_value.numerical_value
+1 1 1 1 -38.600
+#
+loop_
+_ma_entry_associated_files.id
+_ma_entry_associated_files.entry_id
+_ma_entry_associated_files.file_type
+_ma_entry_associated_files.file_format
+_ma_entry_associated_files.file_content
+_ma_entry_associated_files.file_url
+_ma_entry_associated_files.checksum_algorithm
+_ma_entry_associated_files.checksum
+1 multi_scorer_seq_only file bcif 'QA metrics' ./dn_PDL1_017_af3_pae.bcif   SHA-256 9b74c9897bac770ffc029102a200c5de0123456789abcdef0123456789abcdef
+2 multi_scorer_seq_only file bcif 'QA metrics' ./dn_PDL1_017_boltz_pae.bcif SHA-256 3f12a8e41c90bb217e5c0018a9d22f11fedcba9876543210fedcba9876543210
+#

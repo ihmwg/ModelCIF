@@ -1,0 +1,213 @@
+data_dataset_annotations
+#
+# Profile 4: Reusable ML Dataset Structural Annotations (role='annotation')
+# Stores precomputed DSSP secondary structure ranges, IMGT CDR range,
+# per-atom SASA, and observed directed H-bond pairs with software provenance.
+#
+_entry.id                                        dataset_annotations
+_struct.entry_id                                 dataset_annotations
+_struct.title                                    'Precomputed structural dataset annotations (Profile 4)'
+_struct.pdbx_structure_determination_methodology computational
+#
+_audit_conform.dict_name       mmcif_ma.dic
+_audit_conform.dict_version    1.5.0
+_audit_conform.dict_location   https://raw.githubusercontent.com/ihmwg/ModelCIF/master/dist/mmcif_ma.dic
+#
+loop_
+_chem_comp.id
+_chem_comp.type
+GLU 'L-peptide linking'
+VAL 'L-peptide linking'
+GLN 'L-peptide linking'
+LEU 'L-peptide linking'
+#
+loop_
+_atom_type.symbol
+N
+O
+#
+loop_
+_entity.id
+_entity.type
+_entity.src_method
+1 polymer nat
+#
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+_entity_poly.pdbx_seq_one_letter_code_can
+1 'polypeptide(L)' H EVQL
+#
+loop_
+_entity_poly_seq.entity_id
+_entity_poly_seq.num
+_entity_poly_seq.mon_id
+1 1 GLU
+1 2 VAL
+1 3 GLN
+1 4 LEU
+#
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+H 1
+#
+loop_
+_software.pdbx_ordinal
+_software.name
+_software.classification
+_software.version
+_software.type
+1 DSSP    'other' 4.4.0 program
+2 ANARCI  'other' 1.3.0 program
+3 FreeSASA 'other' 2.1.2 program
+#
+loop_
+_ma_software_group.ordinal_id
+_ma_software_group.group_id
+_ma_software_group.software_id
+1 1 1
+2 2 2
+3 3 3
+#
+loop_
+_ma_data.id
+_ma_data.name
+_ma_data.content_type
+1 'Antibody chain H sequence' target
+2 'Model coordinates' 'model coordinates'
+#
+loop_
+_ma_data_group.ordinal_id
+_ma_data_group.group_id
+_ma_data_group.data_id
+1 1 1
+2 2 2
+#
+loop_
+_ma_protocol_step.ordinal_id
+_ma_protocol_step.protocol_id
+_ma_protocol_step.step_id
+_ma_protocol_step.method_type
+_ma_protocol_step.step_name
+_ma_protocol_step.software_group_id
+_ma_protocol_step.input_data_group_id
+_ma_protocol_step.output_data_group_id
+_ma_protocol_step.details
+1 1 1 'model quality assessment' dataset_feature_annotation 1 1 2 'Precompute DSSP, IMGT CDRs, SASA, and observed H-bonds'
+#
+loop_
+_ma_target_entity.entity_id
+_ma_target_entity.data_id
+_ma_target_entity.origin
+1 1 'reference database'
+#
+loop_
+_ma_target_entity_instance.asym_id
+_ma_target_entity_instance.entity_id
+H 1
+#
+loop_
+_ma_model_list.ordinal_id
+_ma_model_list.model_name
+_ma_model_list.model_type
+_ma_model_list.data_id
+1 dataset_structure 'Homology model' 2
+#
+loop_
+_atom_site.id
+_atom_site.group_PDB
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.auth_asym_id
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_PDB_model_num
+1 ATOM N N . GLU H 1 1 H 0.000 0.000 0.000 1.0 ? 1
+2 ATOM O O . GLU H 1 1 H 1.200 1.000 0.000 1.0 ? 1
+3 ATOM N N . VAL H 1 2 H 2.400 0.500 0.000 1.0 ? 1
+4 ATOM O O . GLN H 1 3 H 3.600 1.200 0.400 1.0 ? 1
+5 ATOM N N . LEU H 1 4 H 4.100 0.200 2.900 1.0 ? 1
+#
+loop_
+_ma_feature_list.feature_id
+_ma_feature_list.feature_type
+_ma_feature_list.entity_type
+_ma_feature_list.details
+1 'residue range' polymer 'Beta-strand segment H:1-2'
+2 'residue range' polymer 'Loop / CDR-H1 segment H:3-4'
+3 'atom range'    polymer 'Backbone atoms 1-5'
+#
+loop_
+_ma_poly_residue_range_feature.ordinal_id
+_ma_poly_residue_range_feature.feature_id
+_ma_poly_residue_range_feature.label_asym_id
+_ma_poly_residue_range_feature.seq_id_begin
+_ma_poly_residue_range_feature.seq_id_end
+1 1 H 1 2
+2 2 H 3 4
+#
+loop_
+_ma_atom_range_feature.ordinal_id
+_ma_atom_range_feature.feature_id
+_ma_atom_range_feature.atom_id_begin
+_ma_atom_range_feature.atom_id_end
+1 3 1 5
+#
+loop_
+_ma_ann_def.id
+_ma_ann_def.role
+_ma_ann_def.name
+_ma_ann_def.body_order
+_ma_ann_def.granularity
+_ma_ann_def.value_type
+_ma_ann_def.unit
+_ma_ann_def.is_symmetric
+_ma_ann_def.default_semantics
+_ma_ann_def.software_group_id
+_ma_ann_def.description
+1 annotation secondary_structure 1 residue enum  .            .   unspecified 1 'DSSP 3-state assignment'
+2 annotation cdr_region          1 residue enum  .            .   unspecified 2 'IMGT CDR region numbering'
+3 annotation sasa                1 atom    float 'angstrom^2' .   unspecified 3 'Per-atom Shrake-Rupley SASA'
+4 annotation hbond_observed      2 atom    float angstrom     no  unspecified 1 'Directed donor->acceptor distance'
+#
+loop_
+_ma_ann_feature.ordinal_id
+_ma_ann_feature.def_id
+_ma_ann_feature.model_id
+_ma_ann_feature.feature_id
+_ma_ann_feature.value
+1 1 1 1 sheet
+2 1 1 2 loop
+3 2 1 2 CDR-H1
+#
+loop_
+_ma_ann_atom_scalar.ordinal_id
+_ma_ann_atom_scalar.def_id
+_ma_ann_atom_scalar.model_id
+_ma_ann_atom_scalar.atom_site_id
+_ma_ann_atom_scalar.value_num
+1 3 1 1 14.2
+2 3 1 2 22.8
+3 3 1 3 8.1
+4 3 1 4 31.5
+5 3 1 5 19.0
+#
+loop_
+_ma_ann_atom_pair.ordinal_id
+_ma_ann_atom_pair.def_id
+_ma_ann_atom_pair.model_id
+_ma_ann_atom_pair.atom_site_id_1
+_ma_ann_atom_pair.atom_site_id_2
+_ma_ann_atom_pair.value_num
+1 4 1 5 2 2.91
+#

@@ -1,0 +1,332 @@
+data_vhh_cdr_design
+#
+# Profile 2: Evaluated Model + Conditioning + Template Provenance + Adherence Metrics
+# Illustrates VHH CDR redesign against target PD-L1 (PDB 5C3T chain A offset +16),
+# rigid-body frame_group_id=1 on framework, expandable segment bounds, hotspot atom,
+# and machine-linked adherence metrics (ma_ann_metric_link).
+#
+_entry.id                                        vhh_cdr_design
+_struct.entry_id                                 vhh_cdr_design
+_struct.title                                    'VHH CDR redesign with target hotspot, provenance, and adherence metrics'
+_struct.pdbx_structure_determination_methodology computational
+#
+_audit_conform.dict_name       mmcif_ma.dic
+_audit_conform.dict_version    1.5.0
+_audit_conform.dict_location   https://raw.githubusercontent.com/ihmwg/ModelCIF/master/dist/mmcif_ma.dic
+#
+loop_
+_chem_comp.id
+_chem_comp.type
+ALA 'L-peptide linking'
+ASN 'L-peptide linking'
+GLU 'L-peptide linking'
+GLY 'L-peptide linking'
+UNK 'L-peptide linking'
+#
+loop_
+_atom_type.symbol
+C
+N
+#
+loop_
+_entity.id
+_entity.type
+_entity.src_method
+_entity.pdbx_description
+1 polymer man 'PD-L1 target fragment (from PDB 5C3T)'
+2 polymer syn 'Redesigned VHH nanobody fragment'
+#
+loop_
+_entity_poly.entity_id
+_entity_poly.type
+_entity_poly.pdbx_strand_id
+_entity_poly.pdbx_seq_one_letter_code_can
+1 'polypeptide(L)' A AN
+2 'polypeptide(L)' H EGX
+#
+loop_
+_entity_poly_seq.entity_id
+_entity_poly_seq.num
+_entity_poly_seq.mon_id
+1 1 ALA
+1 2 ASN
+2 1 GLU
+2 2 GLY
+2 3 UNK
+#
+loop_
+_struct_asym.id
+_struct_asym.entity_id
+A 1
+H 2
+#
+loop_
+_software.pdbx_ordinal
+_software.name
+_software.classification
+_software.version
+_software.type
+1 RFD4-Proteina 'model building' 1.0.0 program
+#
+loop_
+_ma_software_group.ordinal_id
+_ma_software_group.group_id
+_ma_software_group.software_id
+1 1 1
+#
+loop_
+_ma_data.id
+_ma_data.name
+_ma_data.content_type
+1 'PD-L1 target sequence' target
+2 'VHH designed sequence' target
+3 'PDB 5C3T input structure' 'input structure'
+4 'Generated VHH-target complex' 'model coordinates'
+#
+loop_
+_ma_data_group.ordinal_id
+_ma_data_group.group_id
+_ma_data_group.data_id
+1 1 3
+2 2 4
+#
+loop_
+_ma_protocol_step.ordinal_id
+_ma_protocol_step.protocol_id
+_ma_protocol_step.step_id
+_ma_protocol_step.method_type
+_ma_protocol_step.step_name
+_ma_protocol_step.software_group_id
+_ma_protocol_step.input_data_group_id
+_ma_protocol_step.output_data_group_id
+_ma_protocol_step.details
+1 1 1 'backbone generation' rfd4_cdr_redesign 1 1 2 'Joint sequence-structure CDR redesign with fixed target and rigid VHH framework'
+#
+loop_
+_ma_target_entity.entity_id
+_ma_target_entity.data_id
+_ma_target_entity.origin
+1 1 'reference database'
+2 2 designed
+#
+loop_
+_ma_target_entity_instance.asym_id
+_ma_target_entity_instance.entity_id
+A 1
+H 2
+#
+loop_
+_ma_template_trans_matrix.id
+_ma_template_trans_matrix.rot_matrix[1][1]
+_ma_template_trans_matrix.rot_matrix[1][2]
+_ma_template_trans_matrix.rot_matrix[1][3]
+_ma_template_trans_matrix.rot_matrix[2][1]
+_ma_template_trans_matrix.rot_matrix[2][2]
+_ma_template_trans_matrix.rot_matrix[2][3]
+_ma_template_trans_matrix.rot_matrix[3][1]
+_ma_template_trans_matrix.rot_matrix[3][2]
+_ma_template_trans_matrix.rot_matrix[3][3]
+_ma_template_trans_matrix.tr_vector[1]
+_ma_template_trans_matrix.tr_vector[2]
+_ma_template_trans_matrix.tr_vector[3]
+1 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0
+#
+loop_
+_ma_template_details.ordinal_id
+_ma_template_details.template_id
+_ma_template_details.template_entity_type
+_ma_template_details.template_origin
+_ma_template_details.template_data_id
+_ma_template_details.target_asym_id
+_ma_template_details.template_auth_asym_id
+_ma_template_details.template_model_num
+_ma_template_details.template_trans_matrix_id
+1 1 polymer 'reference database' 3 A A 1 1
+#
+loop_
+_ma_template_ref_db_details.template_id
+_ma_template_ref_db_details.db_name
+_ma_template_ref_db_details.db_accession_code
+1 PDB 5C3T
+#
+loop_
+_ma_template_poly.template_id
+_ma_template_poly.seq_one_letter_code_can
+1 AN
+#
+# Input-to-output numbering provenance: input 17..18 -> output 1..2 (offset +16)
+loop_
+_ma_template_poly_segment.id
+_ma_template_poly_segment.template_id
+_ma_template_poly_segment.residue_number_begin
+_ma_template_poly_segment.residue_number_end
+_ma_template_poly_segment.segment_length
+_ma_template_poly_segment.auth_seq_id_begin
+_ma_template_poly_segment.auth_seq_id_end
+1 1 17 18 2 17 18
+#
+loop_
+_ma_target_template_poly_mapping.id
+_ma_target_template_poly_mapping.template_segment_id
+_ma_target_template_poly_mapping.target_asym_id
+_ma_target_template_poly_mapping.target_seq_id_begin
+_ma_target_template_poly_mapping.target_seq_id_end
+1 1 A 1 2
+#
+loop_
+_ma_model_list.ordinal_id
+_ma_model_list.model_name
+_ma_model_list.model_type
+_ma_model_list.data_id
+1 vhh_design_1 'Ab initio model' 4
+#
+# Pure canonical _atom_site: experimental B-factors preserved on target A, '?' on designed H
+loop_
+_atom_site.id
+_atom_site.group_PDB
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.auth_asym_id
+_atom_site.auth_seq_id
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.pdbx_PDB_model_num
+1 ATOM C CA . ALA A 1 1 A 17 10.000 4.000  3.000 1.0 31.20 1
+2 ATOM C CB . ASN A 1 2 A 18 10.341 4.458  3.054 1.0 32.78 1
+3 ATOM N N  . GLU H 2 1 H 1  5.434 -23.554 0.455 1.0 ?     1
+4 ATOM C CA . GLY H 2 2 H 2  6.850 -23.300 0.620 1.0 ?     1
+5 ATOM C CA . UNK H 2 3 H 3  8.120 -22.800 1.150 1.0 ?     1
+#
+loop_
+_ma_feature_list.feature_id
+_ma_feature_list.feature_type
+_ma_feature_list.entity_type
+_ma_feature_list.details
+1 'entity instance' polymer 'PD-L1 target chain A'
+2 'entity instance' polymer 'VHH chain H'
+3 'residue range'   polymer 'VHH framework segment H:1-2'
+4 'residue range'   polymer 'CDR3 expandable placeholder H:3'
+5 atom              polymer 'Target hotspot atom ASN A 2 CB (input 5C3T A:18)'
+#
+loop_
+_ma_entity_instance_feature.ordinal_id
+_ma_entity_instance_feature.feature_id
+_ma_entity_instance_feature.label_asym_id
+1 1 A
+2 2 H
+#
+loop_
+_ma_poly_residue_range_feature.ordinal_id
+_ma_poly_residue_range_feature.feature_id
+_ma_poly_residue_range_feature.label_asym_id
+_ma_poly_residue_range_feature.seq_id_begin
+_ma_poly_residue_range_feature.seq_id_end
+_ma_poly_residue_range_feature.atom_name_filter
+1 3 H 1 2 .
+2 4 H 3 3 .
+#
+loop_
+_ma_atom_feature.ordinal_id
+_ma_atom_feature.feature_id
+_ma_atom_feature.atom_id
+1 5 2
+#
+loop_
+_ma_ann_def.id
+_ma_ann_def.role
+_ma_ann_def.name
+_ma_ann_def.body_order
+_ma_ann_def.granularity
+_ma_ann_def.value_type
+_ma_ann_def.value_dim
+_ma_ann_def.unit
+_ma_ann_def.is_symmetric
+_ma_ann_def.default_semantics
+_ma_ann_def.enforcement
+1 condition symmetry           0 system          string    1 .        . unconditioned hard
+2 condition sequence           1 residue         seq_code  1 .        . unconditioned hard
+3 condition hotspot            1 atom            boolean   1 .        . unconditioned soft
+4 condition cath_label         1 entity_instance string    1 .        . unconditioned soft
+5 condition expandable_segment 1 residue         int_range 2 .        . unconditioned hard
+6 condition coordinate         1 atom            coord_3d  3 angstrom . unconditioned soft
+7 condition distance           2 atom            float     1 angstrom yes unconditioned soft
+#
+loop_
+_ma_ann_system.ordinal_id
+_ma_ann_system.def_id
+_ma_ann_system.model_id
+_ma_ann_system.value
+1 1 . C1
+#
+loop_
+_ma_ann_feature.ordinal_id
+_ma_ann_feature.def_id
+_ma_ann_feature.model_id
+_ma_ann_feature.feature_id
+_ma_ann_feature.value
+_ma_ann_feature.value_min
+_ma_ann_feature.value_max
+_ma_ann_feature.template_id
+1 2 . 1 AN        .  .  .
+2 2 . 3 EG        .  .  .
+3 3 . 5 YES       .  .  .
+4 4 . 2 2.60.40.x .  .  .
+5 5 . 4 .         12 21 .
+#
+loop_
+_ma_ann_atom_coord.ordinal_id
+_ma_ann_atom_coord.def_id
+_ma_ann_atom_coord.model_id
+_ma_ann_atom_coord.atom_site_id
+_ma_ann_atom_coord.x
+_ma_ann_atom_coord.y
+_ma_ann_atom_coord.z
+_ma_ann_atom_coord.frame_group_id
+1 6 . 1 10.000 4.000   3.000 .
+2 6 . 2 10.341 4.458   3.054 .
+3 6 . 3 5.434  -23.554 0.455 1
+4 6 . 4 6.850  -23.300 0.620 1
+#
+loop_
+_ma_ann_atom_pair.ordinal_id
+_ma_ann_atom_pair.def_id
+_ma_ann_atom_pair.model_id
+_ma_ann_atom_pair.atom_site_id_1
+_ma_ann_atom_pair.atom_site_id_2
+_ma_ann_atom_pair.value_num
+1 7 . 2 5 4.2
+#
+loop_
+_ma_qa_metric.id
+_ma_qa_metric.name
+_ma_qa_metric.type
+_ma_qa_metric.mode
+_ma_qa_metric.software_group_id
+_ma_qa_metric.description
+1 'coordinate target RMSD' 'coordinate RMSD'    global 1 'RMSD over coordinate-conditioned atoms'
+2 'sequence adherence'     'sequence adherence' global 1 'Fraction of conditioned residues matching target identity'
+#
+loop_
+_ma_qa_metric_global.ordinal_id
+_ma_qa_metric_global.model_id
+_ma_qa_metric_global.metric_id
+_ma_qa_metric_global.metric_value
+1 1 1 0.120
+2 1 2 1.000
+#
+loop_
+_ma_ann_metric_link.ordinal_id
+_ma_ann_metric_link.metric_id
+_ma_ann_metric_link.def_id
+_ma_ann_metric_link.relation_type
+1 1 6 adherence
+2 2 2 adherence
+#

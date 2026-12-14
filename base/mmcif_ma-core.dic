@@ -403,6 +403,7 @@ save__ma_model_list.model_type
     _item_enumeration.detail
     'Homology model'    'Homology or comparative model based on existing templates'
     'Ab initio model'   'Ab initio or template-free models'
+    'sequence'          'Sequence-only designed or modeled entity without atomic coordinates'
     'Other'             'Other computational models'
      save_
 
@@ -1364,6 +1365,50 @@ save__ma_template_poly_segment.segment_length
     _item.category_id             ma_template_poly_segment
     _item.mandatory_code          no
     _item_type.code               int
+     save_
+
+save__ma_template_poly_segment.auth_seq_id_begin
+    _item_description.description
+;     The author-assigned leading residue identifier for the template segment
+      in the source structure (e.g., PDB or antibody numbering).
+;
+    _item.name                  '_ma_template_poly_segment.auth_seq_id_begin'
+    _item.category_id             ma_template_poly_segment
+    _item.mandatory_code          no
+    _item_type.code               code
+     save_
+
+save__ma_template_poly_segment.auth_seq_id_end
+    _item_description.description
+;     The author-assigned trailing residue identifier for the template segment
+      in the source structure (e.g., PDB or antibody numbering).
+;
+    _item.name                  '_ma_template_poly_segment.auth_seq_id_end'
+    _item.category_id             ma_template_poly_segment
+    _item.mandatory_code          no
+    _item_type.code               code
+     save_
+
+save__ma_template_poly_segment.auth_ins_code_begin
+    _item_description.description
+;     The author-assigned PDB insertion code for the leading residue of the
+      template segment, if applicable.
+;
+    _item.name                  '_ma_template_poly_segment.auth_ins_code_begin'
+    _item.category_id             ma_template_poly_segment
+    _item.mandatory_code          no
+    _item_type.code               code
+     save_
+
+save__ma_template_poly_segment.auth_ins_code_end
+    _item_description.description
+;     The author-assigned PDB insertion code for the trailing residue of the
+      template segment, if applicable.
+;
+    _item.name                  '_ma_template_poly_segment.auth_ins_code_end'
+    _item.category_id             ma_template_poly_segment
+    _item.mandatory_code          no
+    _item_type.code               code
      save_
 
 ################################
@@ -5923,6 +5968,10 @@ save__ma_qa_metric.type
     'pTM'   'confidence score predicting accuracy according to the template modeling score in [0,1]'
     'ipTM'  'confidence score of protein-protein interface based on the template modeling score in [0,1]'
     'contact probability'   'the contact probability of a pairwise interaction'
+    'scRMSD'                'self-consistency RMSD (in Angstroms) between a designed structure and a sequence-refolded structure'
+    'motif RMSD'            'RMSD (in Angstroms) over a conditioned structural motif region'
+    'coordinate RMSD'       'RMSD (in Angstroms) between realized coordinates and coordinate conditioning targets'
+    'sequence adherence'    'fraction of sequence-conditioned residues matching their requested chemical identity in [0,1]'
     'boolean'   '0 or 1 depending on whether a check passed (1) or not (0)'
     'other'     'other type of QA metric'
      save_
@@ -6464,7 +6513,9 @@ save__ma_feature_list.feature_type
     _item_enumeration.value
     _item_enumeration.detail
     'atom'                          'feature is an atom or a set of atoms from any entity type'
+    'atom range'                    'feature is one or more contiguous spans of atoms defined in ma_atom_range_feature'
     'residue'                       'feature is a residue or a set of residues from a polymeric entity'
+    'residue range'                 'feature is one or more contiguous polymer residue ranges defined in ma_poly_residue_range_feature'
     'entity instance'               'feature is an instance of a molecular entity of any type, represented by asym_id'
      save_
 
@@ -7168,7 +7219,34 @@ save__ma_entry_associated_files.file_content
     'local pairwise QA scores'
     'QA metrics'
     'validation report'
+    'trajectory'
     'other'    
+     save_
+
+save__ma_entry_associated_files.checksum
+    _item_description.description
+;     Cryptographic digest (hex-encoded) of the associated file content for
+      integrity verification and reproducible cross-file association.
+;
+    _item.name                  '_ma_entry_associated_files.checksum'
+    _item.category_id             ma_entry_associated_files
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_entry_associated_files.checksum_algorithm
+    _item_description.description
+;     Hash algorithm used to compute _ma_entry_associated_files.checksum.
+;
+    _item.name                  '_ma_entry_associated_files.checksum_algorithm'
+    _item.category_id             ma_entry_associated_files
+    _item.mandatory_code          no
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    'SHA-256'
+    'MD5'
+    'other'
      save_
 
 save__ma_entry_associated_files.data_id
