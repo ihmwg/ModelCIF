@@ -1,7 +1,7 @@
-data_segment_mapping
-_entry.id segment_mapping
-_struct.entry_id segment_mapping
-_struct.title 'Synthetic fragment with source numbering and internal frame'
+data_design_adherence
+_entry.id design_adherence
+_struct.entry_id design_adherence
+_struct.title 'Design and refold models with template mapping, movable frame, pair restraint, and QA adherence'
 _struct.pdbx_structure_determination_methodology computational
 #
 loop_
@@ -14,12 +14,24 @@ GLY 'L-peptide linking'
 UNK 'L-peptide linking'
 #
 loop_
+_chem_comp_atom.comp_id
+_chem_comp_atom.atom_id
+_chem_comp_atom.type_symbol
+ALA CA C
+GLU N  N
+#
+loop_
+_atom_type.symbol
+C
+N
+#
+loop_
 _entity.id
 _entity.type
 _entity.src_method
 _entity.pdbx_description
-1 polymer man 'Synthetic target fragment'
-2 polymer syn 'Redesigned VHH nanobody fragment'
+1 polymer man 'Target fragment'
+2 polymer syn 'Designed binder fragment'
 #
 loop_
 _entity_poly.entity_id
@@ -46,15 +58,10 @@ A 1
 H 2
 #
 loop_
-_atom_type.symbol
-C
-N
-#
-loop_
 _ma_target_entity.entity_id
 _ma_target_entity.data_id
 _ma_target_entity.origin
-1 1 designed
+1 1 'reference database'
 2 2 designed
 #
 loop_
@@ -70,8 +77,9 @@ _ma_data.content_type
 1 'Target' target
 2 'Designed chain' target
 3 'Template' 'template structure'
-4 'Example model' 'model coordinates'
-5 'Requested geometry' 'spatial restraints'
+4 'Design model' 'model coordinates'
+5 'Refold model' 'model coordinates'
+6 'Requested geometry' 'spatial restraints'
 #
 loop_
 _ma_data_group.ordinal_id
@@ -80,8 +88,9 @@ _ma_data_group.data_id
 1 1 1
 2 1 2
 3 1 3
-4 1 5
+4 1 6
 5 2 4
+6 2 5
 #
 loop_
 _ma_protocol_step.ordinal_id
@@ -91,7 +100,7 @@ _ma_protocol_step.method_type
 _ma_protocol_step.step_name
 _ma_protocol_step.input_data_group_id
 _ma_protocol_step.output_data_group_id
-1 1 1 modeling 'Illustrative computational model' 1 2
+1 1 1 modeling 'Design and refold evaluation' 1 2
 #
 loop_
 _ma_template_trans_matrix.id
@@ -107,7 +116,7 @@ _ma_template_trans_matrix.rot_matrix[3][3]
 _ma_template_trans_matrix.tr_vector[1]
 _ma_template_trans_matrix.tr_vector[2]
 _ma_template_trans_matrix.tr_vector[3]
-1 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0
+1 1 0 0 0 1 0 0 0 1 0 0 0
 #
 loop_
 _ma_template_details.ordinal_id
@@ -122,7 +131,7 @@ _ma_template_details.template_trans_matrix_id
 1 1 polymer customized 3 A A 1 1
 #
 _ma_template_customized.template_id 1
-_ma_template_customized.details 'Synthetic source segment numbered 17 to 18'
+_ma_template_customized.details 'Source segment numbered 17 to 18'
 #
 _ma_template_poly.template_id 1
 #
@@ -148,6 +157,7 @@ _ma_model_list.model_name
 _ma_model_list.model_type
 _ma_model_list.data_id
 1 design 'Homology model' 4
+2 refold 'Ab initio model' 5
 #
 loop_
 _atom_site.id
@@ -167,23 +177,29 @@ _atom_site.Cartn_z
 _atom_site.occupancy
 _atom_site.B_iso_or_equiv
 _atom_site.pdbx_PDB_model_num
-1 ATOM C CA . ALA A 1 1 A 17 10.000 4.000  3.000 1.0 31.20 1
-2 ATOM C CB . ASN A 1 2 A 18 10.341 4.458  3.054 1.0 32.78 1
-3 ATOM N N  . GLU H 2 1 H 1  5.434 -23.554 0.455 1.0 ?     1
-4 ATOM C CA . GLY H 2 2 H 2  6.850 -23.300 0.620 1.0 ?     1
-5 ATOM C CA . UNK H 2 3 H 3  8.120 -22.800 1.150 1.0 ?     1
+1 ATOM C CA . ALA A 1 1 A 17 0.000 0.000 0.000 1.0 31.2 1
+2 ATOM C CB . ASN A 1 2 A 18 1.500 0.000 0.000 1.0 32.8 1
+3 ATOM N N  . GLU H 2 1 H 1  5.000 0.000 0.000 1.0 ?    1
+4 ATOM C CA . GLY H 2 2 H 2  6.400 0.000 0.000 1.0 ?    1
+5 ATOM C CA . UNK H 2 3 H 3  7.800 0.000 0.000 1.0 ?    1
+6 ATOM C CA . ALA A 1 1 A 17 0.000 0.000 0.000 1.0 ?    2
+7 ATOM C CB . ASN A 1 2 A 18 1.500 0.000 0.000 1.0 ?    2
+8 ATOM N N  . GLU H 2 1 H 1  7.000 0.000 0.000 1.0 ?    2
+9 ATOM C CA . GLY H 2 2 H 2  8.400 0.000 0.000 1.0 ?    2
+10 ATOM C CA . UNK H 2 3 H 3 9.800 0.000 0.000 1.0 ?    2
 #
 loop_
 _ma_feature_list.feature_id
 _ma_feature_list.feature_type
 _ma_feature_list.entity_type
 _ma_feature_list.details
-1 residue polymer 'Mapped segment'
-2 residue polymer 'Framework'
-3 residue polymer 'Variable segment marker'
-4 atom polymer 'N'
-5 atom polymer 'CA'
-6 atom polymer 'Contact site'
+1 residue polymer 'Mapped target segment'
+2 residue polymer 'Framework sheet'
+3 residue polymer 'Variable loop marker'
+4 atom polymer 'Frame anchor N (model 1 site)'
+5 atom polymer 'Frame anchor CA (model 1 site)'
+6 atom polymer 'Target A:1 CA (cross-model)'
+7 atom polymer 'Binder H:1 N (cross-model)'
 #
 loop_
 _ma_poly_residue_range_feature.ordinal_id
@@ -202,7 +218,17 @@ _ma_atom_feature.feature_id
 _ma_atom_feature.atom_id
 1 4 3
 2 5 4
-3 6 2
+#
+loop_
+_ma_poly_atom_feature.ordinal_id
+_ma_poly_atom_feature.feature_id
+_ma_poly_atom_feature.entity_id
+_ma_poly_atom_feature.asym_id
+_ma_poly_atom_feature.seq_id
+_ma_poly_atom_feature.comp_id
+_ma_poly_atom_feature.atom_id
+1 6 1 A 1 ALA CA
+2 7 2 H 1 GLU N
 #
 loop_
 _ma_restraints.restraint_id
@@ -210,7 +236,8 @@ _ma_restraints.data_id
 _ma_restraints.name
 _ma_restraints.restraint_type
 _ma_restraints.details
-1 5 'Framework positions' other 'Shared internal frame'
+1 6 'Framework positions' other 'Shared internal frame'
+2 6 'Interface distance' 'distance restraint' 'Inclusive bounds in angstroms'
 #
 loop_
 _ma_design_condition.id
@@ -222,7 +249,7 @@ _ma_design_condition.enforcement
 2 secondary_structure 2 . soft
 3 expandable_segment 2 . hard
 4 internal_coordinate . 1 soft
-5 hotspot 1 . guidance
+5 distance . 2 hard
 #
 loop_
 _ma_design_feature_condition.ordinal_id
@@ -235,7 +262,6 @@ _ma_design_feature_condition.length_max
 1 1 1 1 . . .
 2 2 2 . sheet . .
 3 3 3 . . 12 21
-4 5 6 . YES . .
 #
 loop_
 _ma_design_position_restraint.ordinal_id
@@ -245,8 +271,17 @@ _ma_design_position_restraint.x
 _ma_design_position_restraint.y
 _ma_design_position_restraint.z
 _ma_design_position_restraint.frame_group_id
-1 4 4 5.434 -23.554 0.455 1
-2 4 5 6.850 -23.300 0.620 1
+1 4 4 5.0 0.0 0.0 1
+2 4 5 6.4 0.0 0.0 1
+#
+loop_
+_ma_design_pair_restraint.ordinal_id
+_ma_design_pair_restraint.condition_id
+_ma_design_pair_restraint.feature_id_1
+_ma_design_pair_restraint.feature_id_2
+_ma_design_pair_restraint.distance_lower_limit
+_ma_design_pair_restraint.distance_upper_limit
+1 5 6 7 4 6
 #
 loop_
 _ma_qa_metric.id
@@ -254,14 +289,25 @@ _ma_qa_metric.name
 _ma_qa_metric.type
 _ma_qa_metric.mode
 _ma_qa_metric.description
-1 'Internal coordinate RMSD' distance global 'RMSD in angstroms after alignment of the two specified atoms'
+1 'Internal frame RMSD' distance global 'RMSD in angstroms after rigid fit'
+2 'Distance violation' distance per-feature-pair 'max(0, lower - d, d - upper) in angstroms'
 #
 loop_
 _ma_qa_metric_global.ordinal_id
 _ma_qa_metric_global.model_id
 _ma_qa_metric_global.metric_id
 _ma_qa_metric_global.metric_value
-1 1 1 0.000
+1 1 1 0.0
+#
+loop_
+_ma_qa_metric_feature_pairwise.ordinal_id
+_ma_qa_metric_feature_pairwise.model_id
+_ma_qa_metric_feature_pairwise.feature_id_1
+_ma_qa_metric_feature_pairwise.feature_id_2
+_ma_qa_metric_feature_pairwise.metric_id
+_ma_qa_metric_feature_pairwise.metric_value
+1 1 6 7 2 0.0
+2 2 6 7 2 1.0
 #
 loop_
 _ma_design_metric_link.ordinal_id
@@ -269,4 +315,5 @@ _ma_design_metric_link.metric_id
 _ma_design_metric_link.condition_id
 _ma_design_metric_link.relation_type
 1 1 4 adherence
+2 2 5 violation
 #
