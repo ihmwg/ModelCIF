@@ -22,8 +22,9 @@ _entity.src_method
 loop_
 _entity_poly.entity_id
 _entity_poly.type
+_entity_poly.pdbx_strand_id
 _entity_poly.pdbx_seq_one_letter_code_can
-1 'polypeptide(L)' A
+1 'polypeptide(L)' A,B,C,D,L A
 #
 loop_
 _entity_poly_seq.entity_id

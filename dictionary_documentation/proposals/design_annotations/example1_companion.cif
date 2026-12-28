@@ -122,8 +122,9 @@ _ma_restraints.restraint_id
 _ma_restraints.data_id
 _ma_restraints.name
 _ma_restraints.restraint_type
+_ma_restraints.restraint_type_other_details
 _ma_restraints.details
-1 2 'Fixed positions' other 'Absolute Cartesian positions'
+1 2 'Fixed positions' other 'Cartesian position restraint' 'Absolute Cartesian positions'
 #
 loop_
 _ma_design_condition.id
@@ -149,11 +150,11 @@ loop_
 _ma_design_position_restraint.ordinal_id
 _ma_design_position_restraint.condition_id
 _ma_design_position_restraint.feature_id
-_ma_design_position_restraint.x
-_ma_design_position_restraint.y
-_ma_design_position_restraint.z
+_ma_design_position_restraint.Cartn_x
+_ma_design_position_restraint.Cartn_y
+_ma_design_position_restraint.Cartn_z
 _ma_design_position_restraint.frame_group_id
-1 3 3 0 0 0 .
-2 3 4 2 0 0 .
-3 3 5 4 0 0 .
+1 3 3 0.0 0.0 0.0 .
+2 3 4 2.0 0.0 0.0 .
+3 3 5 4.0 0.0 0.0 .
 #

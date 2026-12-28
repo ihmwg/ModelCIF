@@ -300,7 +300,7 @@ def _validate_block_semantics(tables: dict[str, dict[str, list]]) -> None:
         ctype, is_rest, _ = _req_cond(cid, fid, "ma_design_position_restraint")
         if ctype not in _POS_TYPES and not (ctype == "other" and is_rest):
             raise ValidationError(f"ma_design_position_restraint ({cid}): invalid condition type {ctype!r}")
-        for axis in ("x", "y", "z"):
+        for axis in ("Cartn_x", "Cartn_y", "Cartn_z"):
             _float(r.get(axis), f"ma_design_position_restraint.{axis}")
         has_fg = _present(r.get("frame_group_id"))
         if ctype == "internal_coordinate":
