@@ -1,0 +1,55 @@
+data_mmcif_ma-design-annotations-ilg.dic
+#
+# Composite item-linked groups for ModelCIF design annotation feature selectors.
+#
+loop_
+_pdbx_item_linked_group.category_id
+_pdbx_item_linked_group.link_group_id
+_pdbx_item_linked_group.label
+_pdbx_item_linked_group.context
+_pdbx_item_linked_group.condition_id
+ma_poly_residue_range_feature  1  ma_poly_residue_range_feature:struct_asym:1              . .
+ma_poly_residue_range_feature  2  ma_poly_residue_range_feature:entity_poly_seq:2          . .
+ma_poly_residue_range_feature  3  ma_poly_residue_range_feature:entity_poly_seq:3          . .
+ma_poly_atom_feature           1  ma_poly_atom_feature:struct_asym:1                       . .
+ma_poly_atom_feature           2  ma_poly_atom_feature:entity_poly_seq:2                   . .
+ma_poly_atom_feature           3  ma_poly_atom_feature:chem_comp_atom:3                    . .
+ma_non_poly_atom_feature       1  ma_non_poly_atom_feature:struct_asym:1                   . .
+ma_non_poly_atom_feature       2  ma_non_poly_atom_feature:pdbx_entity_nonpoly:2           . .
+ma_non_poly_atom_feature       3  ma_non_poly_atom_feature:chem_comp_atom:3                . .
+ma_branched_atom_feature       1  ma_branched_atom_feature:struct_asym:1                   . .
+ma_branched_atom_feature       2  ma_branched_atom_feature:pdbx_entity_branch_list:2       . .
+ma_branched_atom_feature       3  ma_branched_atom_feature:chem_comp_atom:3                . .
+#
+loop_
+_pdbx_item_linked_group_list.child_category_id
+_pdbx_item_linked_group_list.link_group_id
+_pdbx_item_linked_group_list.child_name
+_pdbx_item_linked_group_list.parent_name
+_pdbx_item_linked_group_list.parent_category_id
+ma_poly_residue_range_feature  1  '_ma_poly_residue_range_feature.asym_id'        '_struct_asym.id'                     struct_asym
+ma_poly_residue_range_feature  1  '_ma_poly_residue_range_feature.entity_id'      '_struct_asym.entity_id'              struct_asym
+ma_poly_residue_range_feature  2  '_ma_poly_residue_range_feature.entity_id'      '_entity_poly_seq.entity_id'          entity_poly_seq
+ma_poly_residue_range_feature  2  '_ma_poly_residue_range_feature.seq_id_begin'   '_entity_poly_seq.num'                entity_poly_seq
+ma_poly_residue_range_feature  3  '_ma_poly_residue_range_feature.entity_id'      '_entity_poly_seq.entity_id'          entity_poly_seq
+ma_poly_residue_range_feature  3  '_ma_poly_residue_range_feature.seq_id_end'     '_entity_poly_seq.num'                entity_poly_seq
+ma_poly_atom_feature           1  '_ma_poly_atom_feature.asym_id'                 '_struct_asym.id'                     struct_asym
+ma_poly_atom_feature           1  '_ma_poly_atom_feature.entity_id'               '_struct_asym.entity_id'              struct_asym
+ma_poly_atom_feature           2  '_ma_poly_atom_feature.entity_id'               '_entity_poly_seq.entity_id'          entity_poly_seq
+ma_poly_atom_feature           2  '_ma_poly_atom_feature.seq_id'                  '_entity_poly_seq.num'                entity_poly_seq
+ma_poly_atom_feature           2  '_ma_poly_atom_feature.comp_id'                 '_entity_poly_seq.mon_id'             entity_poly_seq
+ma_poly_atom_feature           3  '_ma_poly_atom_feature.comp_id'                 '_chem_comp_atom.comp_id'             chem_comp_atom
+ma_poly_atom_feature           3  '_ma_poly_atom_feature.atom_id'                 '_chem_comp_atom.atom_id'             chem_comp_atom
+ma_non_poly_atom_feature       1  '_ma_non_poly_atom_feature.asym_id'             '_struct_asym.id'                     struct_asym
+ma_non_poly_atom_feature       1  '_ma_non_poly_atom_feature.entity_id'           '_struct_asym.entity_id'              struct_asym
+ma_non_poly_atom_feature       2  '_ma_non_poly_atom_feature.entity_id'           '_pdbx_entity_nonpoly.entity_id'      pdbx_entity_nonpoly
+ma_non_poly_atom_feature       2  '_ma_non_poly_atom_feature.comp_id'             '_pdbx_entity_nonpoly.comp_id'        pdbx_entity_nonpoly
+ma_non_poly_atom_feature       3  '_ma_non_poly_atom_feature.comp_id'             '_chem_comp_atom.comp_id'             chem_comp_atom
+ma_non_poly_atom_feature       3  '_ma_non_poly_atom_feature.atom_id'             '_chem_comp_atom.atom_id'             chem_comp_atom
+ma_branched_atom_feature       1  '_ma_branched_atom_feature.asym_id'             '_struct_asym.id'                     struct_asym
+ma_branched_atom_feature       1  '_ma_branched_atom_feature.entity_id'           '_struct_asym.entity_id'              struct_asym
+ma_branched_atom_feature       2  '_ma_branched_atom_feature.entity_id'           '_pdbx_entity_branch_list.entity_id'  pdbx_entity_branch_list
+ma_branched_atom_feature       2  '_ma_branched_atom_feature.num'                 '_pdbx_entity_branch_list.num'        pdbx_entity_branch_list
+ma_branched_atom_feature       2  '_ma_branched_atom_feature.comp_id'             '_pdbx_entity_branch_list.comp_id'    pdbx_entity_branch_list
+ma_branched_atom_feature       3  '_ma_branched_atom_feature.comp_id'             '_chem_comp_atom.comp_id'             chem_comp_atom
+ma_branched_atom_feature       3  '_ma_branched_atom_feature.atom_id'             '_chem_comp_atom.atom_id'             chem_comp_atom
