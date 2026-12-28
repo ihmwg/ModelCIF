@@ -235,9 +235,10 @@ _ma_restraints.restraint_id
 _ma_restraints.data_id
 _ma_restraints.name
 _ma_restraints.restraint_type
+_ma_restraints.restraint_type_other_details
 _ma_restraints.details
-1 6 'Framework positions' other 'Shared internal frame'
-2 6 'Interface distance' 'distance restraint' 'Inclusive bounds in angstroms'
+1 6 'Framework positions' other 'internal-frame position restraint' 'Shared internal frame'
+2 6 'Interface distance' 'distance restraint' . 'Inclusive bounds in angstroms'
 #
 loop_
 _ma_design_condition.id
@@ -267,9 +268,9 @@ loop_
 _ma_design_position_restraint.ordinal_id
 _ma_design_position_restraint.condition_id
 _ma_design_position_restraint.feature_id
-_ma_design_position_restraint.x
-_ma_design_position_restraint.y
-_ma_design_position_restraint.z
+_ma_design_position_restraint.Cartn_x
+_ma_design_position_restraint.Cartn_y
+_ma_design_position_restraint.Cartn_z
 _ma_design_position_restraint.frame_group_id
 1 4 4 5.0 0.0 0.0 1
 2 4 5 6.4 0.0 0.0 1

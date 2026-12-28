@@ -14,7 +14,7 @@ A condition records what was requested, a ModelCIF feature identifies the select
 | `_ma_branched_atom_feature` | Named branched-entity (oligosaccharide/glycan) atom backed by `_pdbx_entity_branch_list`. |
 | `_ma_design_condition` | Request definition (`type` including `five_prime_end`/`three_prime_end` + `'other'`/`type_other_details`, `enforcement`, optional `weight`, optional `model_id`, and exactly one of `data_id` or `restraint_id`). |
 | `_ma_design_feature_condition` | Feature-level request: sequence identity/allow/disallow/probability (`0.0` explicitly excludes), class/group `value`, `expandable_segment` `length_min..max` + `segment_anchor_mode`, or `template_mapping_id`. |
-| `_ma_design_position_restraint` | Cartesian target `(x, y, z)` in Å, absolute or grouped in a movable `frame_group_id`, with optional flat-bottom `tolerance`. |
+| `_ma_design_position_restraint` | Cartesian target `(Cartn_x, Cartn_y, Cartn_z)` in Å (`cartesian_coordinate` subcategory), absolute or grouped in a movable `frame_group_id`, with optional flat-bottom `tolerance`. |
 | `_ma_design_pair_restraint` | Two-feature restraint: `target_distance` or IHM-aligned `distance_lower_limit`/`distance_upper_limit`, optional `distance_reduction`, `covalent_bond`, or non-covalent interaction state, with `ANY`/`ALL` set semantics. |
 | `_ma_design_symmetry` | Requested point (`C`, `D`, `T`, `O`, `I`) or finite helical (`H`) symmetry on a repeating-unit chain feature. Realized assemblies use standard PDBx `_pdbx_struct_assembly_gen` and `_pdbx_struct_oper_list`. |
 | `_ma_design_metric_link` | Links a `_ma_qa_metric` to a condition as `adherence`, `violation`, or `coverage`. |
