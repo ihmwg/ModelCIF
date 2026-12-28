@@ -1,0 +1,1380 @@
+data_mmcif_ma-design-annotations.dic
+
+_pdbx_dictionary_component.datablock_id              mmcif_ma-design-annotations.dic
+_pdbx_dictionary_component.dictionary_component_id   mmcif_ma-design-annotations.dic
+_pdbx_dictionary_component.title                     "ModelCIF dictionary: mmcif_ma-design-annotations (proposal)"
+_pdbx_dictionary_component.version                   0.1.0
+
+loop_
+_pdbx_dictionary_component_history.dictionary_component_id
+_pdbx_dictionary_component_history.version
+_pdbx_dictionary_component_history.update
+_pdbx_dictionary_component_history.revision
+mmcif_ma-design-annotations.dic  0.1.0  2026-12-28
+;
+  Changes (kd)
+  + Initial Working Group proposal adding shared feature selectors and design
+    condition, restraint, symmetry, and metric-link categories
+;
+
+#####################################
+## MA_POLY_RESIDUE_RANGE_FEATURE   ##
+#####################################
+
+save_ma_poly_residue_range_feature
+    _category.description
+;              Data items in the MA_POLY_RESIDUE_RANGE_FEATURE category record
+               inclusive polymer residue ranges for a residue feature using
+               label sequence indices within one entity instance. The union of
+               rows with the same feature_id defines the selection, and a
+               singleton has equal endpoints. The entity, instance, and sequence
+               positions must agree even when no coordinates are present.
+;
+    _category.id                  ma_poly_residue_range_feature
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_poly_residue_range_feature.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Select positions 3 through 8 of chain A.
+;
+;
+        loop_
+        _ma_poly_residue_range_feature.ordinal_id
+        _ma_poly_residue_range_feature.feature_id
+        _ma_poly_residue_range_feature.entity_id
+        _ma_poly_residue_range_feature.asym_id
+        _ma_poly_residue_range_feature.seq_id_begin
+        _ma_poly_residue_range_feature.seq_id_end
+          1  1  1  A  3  8
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_poly_residue_range_feature
+     save_
+
+save__ma_poly_residue_range_feature.ordinal_id
+    _item_description.description
+;              A unique identifier for the polymer residue range feature record.
+;
+    _item.name                  '_ma_poly_residue_range_feature.ordinal_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_poly_residue_range_feature.feature_id
+    _item_description.description
+;              The identifier for the selected feature.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.feature_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_poly_residue_range_feature.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_poly_residue_range_feature.entity_id
+    _item_description.description
+;              The polymer entity identifier of the selected instance.
+               This data item is a pointer to _entity_poly_seq.entity_id in the
+               ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.entity_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_poly_residue_range_feature.entity_id'
+    _item_linked.parent_name    '_entity_poly_seq.entity_id'
+     save_
+
+save__ma_poly_residue_range_feature.asym_id
+    _item_description.description
+;              The asym/strand identifier of the selected entity instance.
+               This data item is a pointer to _struct_asym.id in the
+               STRUCT_ASYM category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.asym_id'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_poly_residue_range_feature.asym_id'
+    _item_linked.parent_name    '_struct_asym.id'
+     save_
+
+save__ma_poly_residue_range_feature.seq_id_begin
+    _item_description.description
+;              The leading sequence position of the selected residue range.
+               This data item is a pointer to _entity_poly_seq.num in the
+               ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.seq_id_begin'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+    _item_linked.child_name     '_ma_poly_residue_range_feature.seq_id_begin'
+    _item_linked.parent_name    '_entity_poly_seq.num'
+     save_
+
+save__ma_poly_residue_range_feature.seq_id_end
+    _item_description.description
+;              The trailing sequence position of the selected residue range,
+               greater than or equal to seq_id_begin.
+               This data item is a pointer to _entity_poly_seq.num in the
+               ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_residue_range_feature.seq_id_end'
+    _item.category_id             ma_poly_residue_range_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+    _item_linked.child_name     '_ma_poly_residue_range_feature.seq_id_end'
+    _item_linked.parent_name    '_entity_poly_seq.num'
+     save_
+
+##########################
+## MA_POLY_ATOM_FEATURE ##
+##########################
+
+save_ma_poly_atom_feature
+    _category.description
+;              Data items in the MA_POLY_ATOM_FEATURE category select polymer
+               atoms by chemical identity for an atom feature independent of any
+               coordinate model. Resolve against the specified entity, instance,
+               sequence position, and chemical component. For a specific
+               coordinate record, including an alternate location, use
+               MA_ATOM_FEATURE.
+;
+    _category.id                  ma_poly_atom_feature
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_poly_atom_feature.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Select a named atom in chain A.
+;
+;
+        loop_
+        _ma_poly_atom_feature.ordinal_id
+        _ma_poly_atom_feature.feature_id
+        _ma_poly_atom_feature.entity_id
+        _ma_poly_atom_feature.asym_id
+        _ma_poly_atom_feature.seq_id
+        _ma_poly_atom_feature.comp_id
+        _ma_poly_atom_feature.atom_id
+          1  2  1  A  3  SER  CA
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_poly_atom_feature
+     save_
+
+save__ma_poly_atom_feature.ordinal_id
+    _item_description.description
+;              A unique identifier for the polymer atom feature record.
+;
+    _item.name                  '_ma_poly_atom_feature.ordinal_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_poly_atom_feature.feature_id
+    _item_description.description
+;              The identifier for the selected feature.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_poly_atom_feature.feature_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_poly_atom_feature.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_poly_atom_feature.entity_id
+    _item_description.description
+;              The polymer entity identifier of the selected instance.
+               This data item is a pointer to _entity_poly_seq.entity_id in the
+               ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_atom_feature.entity_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_poly_atom_feature.entity_id'
+    _item_linked.parent_name    '_entity_poly_seq.entity_id'
+     save_
+
+save__ma_poly_atom_feature.asym_id
+    _item_description.description
+;              The asym/strand identifier of the selected entity instance.
+               This data item is a pointer to _struct_asym.id in the
+               STRUCT_ASYM category.
+;
+    _item.name                  '_ma_poly_atom_feature.asym_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_poly_atom_feature.asym_id'
+    _item_linked.parent_name    '_struct_asym.id'
+     save_
+
+save__ma_poly_atom_feature.seq_id
+    _item_description.description
+;              The sequence position of the residue containing the atom.
+               This data item is a pointer to _entity_poly_seq.num in the
+               ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_atom_feature.seq_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+    _item_linked.child_name     '_ma_poly_atom_feature.seq_id'
+    _item_linked.parent_name    '_entity_poly_seq.num'
+     save_
+
+save__ma_poly_atom_feature.comp_id
+    _item_description.description
+;              The chemical component identifier at the selected sequence
+               position.
+               This data item is a pointer to _entity_poly_seq.mon_id in the
+               ENTITY_POLY_SEQ category.
+;
+    _item.name                  '_ma_poly_atom_feature.comp_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               ucode
+    _item_linked.child_name     '_ma_poly_atom_feature.comp_id'
+    _item_linked.parent_name    '_entity_poly_seq.mon_id'
+     save_
+
+save__ma_poly_atom_feature.atom_id
+    _item_description.description
+;              The chemical atom name within the component.
+               This data item is a pointer to _chem_comp_atom.atom_id in the
+               CHEM_COMP_ATOM category.
+;
+    _item.name                  '_ma_poly_atom_feature.atom_id'
+    _item.category_id             ma_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               atcode
+    _item_linked.child_name     '_ma_poly_atom_feature.atom_id'
+    _item_linked.parent_name    '_chem_comp_atom.atom_id'
+     save_
+
+##############################
+## MA_NON_POLY_ATOM_FEATURE ##
+##############################
+
+save_ma_non_poly_atom_feature
+    _category.description
+;              Data items in the MA_NON_POLY_ATOM_FEATURE category select
+               non-polymer atoms by chemical identity for an atom feature
+               independent of any coordinate model. Resolve against the
+               specified non-polymer entity, instance, and chemical component.
+               For a specific coordinate record, including an alternate
+               location, use MA_ATOM_FEATURE.
+;
+    _category.id                  ma_non_poly_atom_feature
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_non_poly_atom_feature.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Select a named atom in non-polymer ligand chain B.
+;
+;
+        loop_
+        _ma_non_poly_atom_feature.ordinal_id
+        _ma_non_poly_atom_feature.feature_id
+        _ma_non_poly_atom_feature.entity_id
+        _ma_non_poly_atom_feature.asym_id
+        _ma_non_poly_atom_feature.comp_id
+        _ma_non_poly_atom_feature.atom_id
+          1  4  2  B  ATP  PG
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_non_poly_atom_feature
+     save_
+
+save__ma_non_poly_atom_feature.ordinal_id
+    _item_description.description
+;              A unique identifier for the non-polymer atom feature record.
+;
+    _item.name                  '_ma_non_poly_atom_feature.ordinal_id'
+    _item.category_id             ma_non_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_non_poly_atom_feature.feature_id
+    _item_description.description
+;              The identifier for the selected feature.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_non_poly_atom_feature.feature_id'
+    _item.category_id             ma_non_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_non_poly_atom_feature.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_non_poly_atom_feature.entity_id
+    _item_description.description
+;              The non-polymer entity identifier of the selected instance.
+               This data item is a pointer to _pdbx_entity_nonpoly.entity_id in
+               the PDBX_ENTITY_NONPOLY category.
+;
+    _item.name                  '_ma_non_poly_atom_feature.entity_id'
+    _item.category_id             ma_non_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_non_poly_atom_feature.entity_id'
+    _item_linked.parent_name    '_pdbx_entity_nonpoly.entity_id'
+     save_
+
+save__ma_non_poly_atom_feature.asym_id
+    _item_description.description
+;              The asym/strand identifier of the selected non-polymer instance.
+               This data item is a pointer to _struct_asym.id in the
+               STRUCT_ASYM category.
+;
+    _item.name                  '_ma_non_poly_atom_feature.asym_id'
+    _item.category_id             ma_non_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               code
+    _item_linked.child_name     '_ma_non_poly_atom_feature.asym_id'
+    _item_linked.parent_name    '_struct_asym.id'
+     save_
+
+save__ma_non_poly_atom_feature.comp_id
+    _item_description.description
+;              The chemical component identifier of the non-polymer entity,
+               matching the component assigned to entity_id in
+               PDBX_ENTITY_NONPOLY.
+               This data item is a pointer to _pdbx_entity_nonpoly.comp_id in
+               the PDBX_ENTITY_NONPOLY category.
+;
+    _item.name                  '_ma_non_poly_atom_feature.comp_id'
+    _item.category_id             ma_non_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               ucode
+    _item_linked.child_name     '_ma_non_poly_atom_feature.comp_id'
+    _item_linked.parent_name    '_pdbx_entity_nonpoly.comp_id'
+     save_
+
+save__ma_non_poly_atom_feature.atom_id
+    _item_description.description
+;              The chemical atom name within the component.
+               This data item is a pointer to _chem_comp_atom.atom_id in the
+               CHEM_COMP_ATOM category.
+;
+    _item.name                  '_ma_non_poly_atom_feature.atom_id'
+    _item.category_id             ma_non_poly_atom_feature
+    _item.mandatory_code          yes
+    _item_type.code               atcode
+    _item_linked.child_name     '_ma_non_poly_atom_feature.atom_id'
+    _item_linked.parent_name    '_chem_comp_atom.atom_id'
+     save_
+
+#########################
+## MA_DESIGN_CONDITION ##
+#########################
+
+save_ma_design_condition
+    _category.description
+;              Data items in the MA_DESIGN_CONDITION category record requested
+               properties of a design. Each definition groups applications of
+               the same type and enforcement. Supply exactly one of restraint_id
+               or data_id: use restraint_id for spatial and pair restraint types
+               (coordinate, internal_coordinate, centroid, distance,
+               covalent_bond, base_pair, hbond_pair), and data_id for all other
+               built-in condition types. When type is 'other',
+               type_other_details is required and either data_id or restraint_id
+               is supplied according to the target application table; for all
+               other types, type_other_details must be omitted. Omitted
+               applications impose no request. Observations and quality
+               estimates belong in their respective categories.
+;
+    _category.id                  ma_design_condition
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_design_condition.id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Request a hard sequence identity condition.
+;
+;
+        loop_
+        _ma_design_condition.id
+        _ma_design_condition.type
+        _ma_design_condition.data_id
+        _ma_design_condition.enforcement
+          1  sequence  1  hard
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_design_condition
+     save_
+
+save__ma_design_condition.id
+    _item_description.description
+;              A unique identifier for the design condition definition.
+;
+    _item.name                  '_ma_design_condition.id'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_design_condition.type
+    _item_description.description
+;              The type of requested design property.
+;
+    _item.name                  '_ma_design_condition.type'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+      'sequence'               'requested chemical identity'
+      'sequence_allow'         'allowed identity'
+      'sequence_disallow'      'excluded identity'
+      'sequence_probability'   'probability assigned to an identity'
+      'n_terminus'             'requested N-terminal status'
+      'c_terminus'             'requested C-terminal status'
+      'hotspot'                'requested interaction site'
+      'secondary_structure'    'requested helix, sheet or loop'
+      'expandable_segment'     'length interval for a variable segment'
+      'coordinate_source'      'use a mapped template segment'
+      'coordinate'             'absolute atomic target'
+      'internal_coordinate'    'atomic target in a shared movable frame'
+      'centroid'               'target center of a feature'
+      'distance'               'distance between features'
+      'covalent_bond'          'requested covalent bond between features'
+      'hbond_pair'             'directed donor to acceptor request'
+      'hbond_role'             'donor, acceptor or both'
+      'pi_stacking'            'aromatic stacking request'
+      'pi_cation'              'role in a cation-pi interaction'
+      'salt_bridge'            'ionic contact role'
+      'hydrophobic'            'hydrophobic interaction request'
+      'metal_coordination'     'metal or coordinating partner'
+      'base_pair'              'nucleic acid base pairing'
+      'na_secondary_structure' 'nucleic acid secondary structure state'
+      'symmetry'               'point or helical symmetry of selected components'
+      'other'                  'other design condition type described in type_other_details'
+     save_
+
+save__ma_design_condition.type_other_details
+    _item_description.description
+;              Details for other type of design condition. Required when type is
+               'other'.
+;
+    _item.name                  '_ma_design_condition.type_other_details'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          no
+    _item_type.code               text
+     save_
+
+save__ma_design_condition.data_id
+    _item_description.description
+;              The input dataset identifier for a non-restraint condition.
+               This data item is a pointer to _ma_data.id in the MA_DATA
+               category.
+;
+    _item.name                  '_ma_design_condition.data_id'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_condition.data_id'
+    _item_linked.parent_name    '_ma_data.id'
+     save_
+
+save__ma_design_condition.restraint_id
+    _item_description.description
+;              The spatial restraint set identifier, including its input data
+               reference.
+               This data item is a pointer to _ma_restraints.restraint_id in the
+               MA_RESTRAINTS category.
+;
+    _item.name                  '_ma_design_condition.restraint_id'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_condition.restraint_id'
+    _item_linked.parent_name    '_ma_restraints.restraint_id'
+     save_
+
+save__ma_design_condition.model_id
+    _item_description.description
+;              The model identifier if this condition applies to a single model.
+               Omit for a shared request across models.
+               This data item is a pointer to _ma_model_list.ordinal_id in the
+               MA_MODEL_LIST category.
+;
+    _item.name                  '_ma_design_condition.model_id'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_condition.model_id'
+    _item_linked.parent_name    '_ma_model_list.ordinal_id'
+     save_
+
+save__ma_design_condition.enforcement
+    _item_description.description
+;              The intended enforcement level for this condition, if known.
+;
+    _item.name                  '_ma_design_condition.enforcement'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          no
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+      'hard'      'strictly required constraint'
+      'soft'      'penalized or weighted preference'
+      'guidance'  'sampling or optimization bias'
+      'other'     'other enforcement scheme described in details'
+     save_
+
+save__ma_design_condition.details
+    _item_description.description
+;              Additional details regarding this condition, including value
+               definitions or assignment conventions.
+;
+    _item.name                  '_ma_design_condition.details'
+    _item.category_id             ma_design_condition
+    _item.mandatory_code          no
+    _item_type.code               text
+     save_
+
+#################################
+## MA_DESIGN_FEATURE_CONDITION ##
+#################################
+
+save_ma_design_feature_condition
+    _category.description
+;              Data items in the MA_DESIGN_FEATURE_CONDITION category apply a
+               non-restraint design condition to a single feature. Use one row
+               per identity for sequence, sequence_allow, sequence_disallow, and
+               sequence_probability (each requires comp_id; sequence_probability
+               also requires probability). Specified probabilities at any
+               residue position sum to at most 1.0 within shared scope and
+               within each model scope including inherited shared rows. For
+               expandable_segment supply non-negative length_min <= length_max.
+               For coordinate_source supply template_mapping_id covering all
+               selected residue positions. All members of a feature receive the
+               same request.
+;
+    _category.id                  ma_design_feature_condition
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_design_feature_condition.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Assign a requested residue identity to a feature.
+;
+;
+        loop_
+        _ma_design_feature_condition.ordinal_id
+        _ma_design_feature_condition.condition_id
+        _ma_design_feature_condition.feature_id
+        _ma_design_feature_condition.comp_id
+          1  1  1  SER
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_design_feature_condition
+     save_
+
+save__ma_design_feature_condition.ordinal_id
+    _item_description.description
+;              A unique identifier for the feature condition record.
+;
+    _item.name                  '_ma_design_feature_condition.ordinal_id'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_design_feature_condition.condition_id
+    _item_description.description
+;              The identifier for the design condition applied by this row.
+               This data item is a pointer to _ma_design_condition.id in the
+               MA_DESIGN_CONDITION category.
+;
+    _item.name                  '_ma_design_feature_condition.condition_id'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_feature_condition.condition_id'
+    _item_linked.parent_name    '_ma_design_condition.id'
+     save_
+
+save__ma_design_feature_condition.feature_id
+    _item_description.description
+;              The identifier for the selected feature.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_design_feature_condition.feature_id'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_feature_condition.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_design_feature_condition.comp_id
+    _item_description.description
+;              Requested chemical component identifier. Intentionally not linked
+               to CHEM_COMP because allowed, excluded, or probability-scored
+               alternatives need not occur in the realized structure.
+;
+    _item.name                  '_ma_design_feature_condition.comp_id'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               ucode
+     save_
+
+save__ma_design_feature_condition.probability
+    _item_description.description
+;              The specified probability of comp_id. Zero explicitly excludes
+               the component, while an omitted component is unconstrained.
+;
+    _item.name                  '_ma_design_feature_condition.probability'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               float
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      0.0  0.0
+      0.0  1.0
+      1.0  1.0
+     save_
+
+save__ma_design_feature_condition.value
+    _item_description.description
+;              Categorical value for the requested property. Use YES or NO for
+               boolean requests, and the named state for enumerated requests.
+;
+    _item.name                  '_ma_design_feature_condition.value'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+save__ma_design_feature_condition.group_id
+    _item_description.description
+;              Identifier grouping features that share a common relationship,
+               such as relative indexing or an unplaced coordinate frame.
+;
+    _item.name                  '_ma_design_feature_condition.group_id'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+     save_
+
+save__ma_design_feature_condition.length_min
+    _item_description.description
+;              The minimum number of residues represented by the variable
+               segment.
+;
+    _item.name                  '_ma_design_feature_condition.length_min'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      0  0
+      0  .
+     save_
+
+save__ma_design_feature_condition.length_max
+    _item_description.description
+;              The maximum number of residues represented by the variable
+               segment, greater than or equal to length_min.
+;
+    _item.name                  '_ma_design_feature_condition.length_max'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      0  0
+      0  .
+     save_
+
+save__ma_design_feature_condition.template_mapping_id
+    _item_description.description
+;              The mapping identifier supplying template coordinates for the
+               selected residue range.
+               This data item is a pointer to _ma_target_template_poly_mapping.id
+               in the MA_TARGET_TEMPLATE_POLY_MAPPING category.
+;
+    _item.name                  '_ma_design_feature_condition.template_mapping_id'
+    _item.category_id             ma_design_feature_condition
+    _item.mandatory_code          no
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_feature_condition.template_mapping_id'
+    _item_linked.parent_name    '_ma_target_template_poly_mapping.id'
+     save_
+
+##################################
+## MA_DESIGN_POSITION_RESTRAINT ##
+##################################
+
+save_ma_design_position_restraint
+    _category.description
+;              Data items in the MA_DESIGN_POSITION_RESTRAINT category record a
+               Cartesian target for a single atom (coordinate or
+               internal_coordinate, requiring feature_type 'atom') or the
+               centroid of a selected feature (centroid, allowing atom, residue,
+               or entity instance features). Supply a complete finite triple in
+               angstroms. Movable internal frames (internal_coordinate) require
+               frame_group_id >= 1; absolute targets (coordinate) and centroids
+               omit frame_group_id.
+;
+    _category.id                  ma_design_position_restraint
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_design_position_restraint.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Specify a Cartesian target position.
+;
+;
+        loop_
+        _ma_design_position_restraint.ordinal_id
+        _ma_design_position_restraint.condition_id
+        _ma_design_position_restraint.feature_id
+        _ma_design_position_restraint.Cartn_x
+        _ma_design_position_restraint.Cartn_y
+        _ma_design_position_restraint.Cartn_z
+          1  2  2  0.0  1.0  0.0
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_design_position_restraint
+     save_
+
+save__ma_design_position_restraint.ordinal_id
+    _item_description.description
+;              A unique identifier for the position restraint record.
+;
+    _item.name                  '_ma_design_position_restraint.ordinal_id'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_design_position_restraint.condition_id
+    _item_description.description
+;              The identifier for the design condition applied by this row.
+               This data item is a pointer to _ma_design_condition.id in the
+               MA_DESIGN_CONDITION category.
+;
+    _item.name                  '_ma_design_position_restraint.condition_id'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_position_restraint.condition_id'
+    _item_linked.parent_name    '_ma_design_condition.id'
+     save_
+
+save__ma_design_position_restraint.feature_id
+    _item_description.description
+;              The identifier for the selected feature.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_design_position_restraint.feature_id'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_position_restraint.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_design_position_restraint.Cartn_x
+    _item_description.description
+;              The Cartesian X component of the requested target position.
+;
+    _item.name                  '_ma_design_position_restraint.Cartn_x'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          yes
+    _item_type.code               float
+    _item_units.code              angstroms
+    _item_sub_category.id         cartesian_coordinate
+     save_
+
+save__ma_design_position_restraint.Cartn_y
+    _item_description.description
+;              The Cartesian Y component of the requested target position.
+;
+    _item.name                  '_ma_design_position_restraint.Cartn_y'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          yes
+    _item_type.code               float
+    _item_units.code              angstroms
+    _item_sub_category.id         cartesian_coordinate
+     save_
+
+save__ma_design_position_restraint.Cartn_z
+    _item_description.description
+;              The Cartesian Z component of the requested target position.
+;
+    _item.name                  '_ma_design_position_restraint.Cartn_z'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          yes
+    _item_type.code               float
+    _item_units.code              angstroms
+    _item_sub_category.id         cartesian_coordinate
+     save_
+
+save__ma_design_position_restraint.frame_group_id
+    _item_description.description
+;              Identifier for a shared movable internal coordinate frame within
+               the design. Distinct groups can move independently.
+;
+    _item.name                  '_ma_design_position_restraint.frame_group_id'
+    _item.category_id             ma_design_position_restraint
+    _item.mandatory_code          no
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+     save_
+
+##############################
+## MA_DESIGN_PAIR_RESTRAINT ##
+##############################
+
+save_ma_design_pair_restraint
+    _category.description
+;              Data items in the MA_DESIGN_PAIR_RESTRAINT category record a
+               design request relating two distinct features
+               (feature_id_1 != feature_id_2). Store symmetric distances and
+               covalent bond requests once and preserve donor-first ordering for
+               hydrogen bonds. For distance, supply either target_distance or
+               one or both non-negative inclusive IHM-aligned bounds
+               (distance_lower_limit <= distance_upper_limit), not both and not
+               neither. Specify group_conditionality (ANY or ALL) over candidate
+               atom pairs for multi-atom features (or document centroid
+               reduction in _ma_design_condition.details). For covalent_bond,
+               value may record bond order (such as SINGLE, DOUBLE, TRIPLE,
+               AROMATIC) or linkage details. Base pairing uses residue features.
+;
+    _category.id                  ma_design_pair_restraint
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_design_pair_restraint.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Request a distance between 4.0 and 6.0 angstroms.
+;
+;
+        loop_
+        _ma_design_pair_restraint.ordinal_id
+        _ma_design_pair_restraint.condition_id
+        _ma_design_pair_restraint.feature_id_1
+        _ma_design_pair_restraint.feature_id_2
+        _ma_design_pair_restraint.distance_lower_limit
+        _ma_design_pair_restraint.distance_upper_limit
+          1  3  2  3  4.0  6.0
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_design_pair_restraint
+     save_
+
+save__ma_design_pair_restraint.ordinal_id
+    _item_description.description
+;              A unique identifier for the pair restraint record.
+;
+    _item.name                  '_ma_design_pair_restraint.ordinal_id'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_design_pair_restraint.condition_id
+    _item_description.description
+;              The identifier for the design condition applied by this row.
+               This data item is a pointer to _ma_design_condition.id in the
+               MA_DESIGN_CONDITION category.
+;
+    _item.name                  '_ma_design_pair_restraint.condition_id'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_pair_restraint.condition_id'
+    _item_linked.parent_name    '_ma_design_condition.id'
+     save_
+
+save__ma_design_pair_restraint.feature_id_1
+    _item_description.description
+;              The feature identifier at endpoint 1.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_design_pair_restraint.feature_id_1'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_pair_restraint.feature_id_1'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_design_pair_restraint.feature_id_2
+    _item_description.description
+;              The feature identifier at endpoint 2.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_design_pair_restraint.feature_id_2'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_pair_restraint.feature_id_2'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_design_pair_restraint.target_distance
+    _item_description.description
+;              The requested target distance between the two features.
+;
+    _item.name                  '_ma_design_pair_restraint.target_distance'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      0.0  0.0
+      0.0  .
+     save_
+
+save__ma_design_pair_restraint.distance_lower_limit
+    _item_description.description
+;              The lower bound on the distance between the two features.
+;
+    _item.name                  '_ma_design_pair_restraint.distance_lower_limit'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      0.0  0.0
+      0.0  .
+     save_
+
+save__ma_design_pair_restraint.distance_upper_limit
+    _item_description.description
+;              The upper bound on the distance between the two features.
+;
+    _item.name                  '_ma_design_pair_restraint.distance_upper_limit'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      0.0  0.0
+      0.0  .
+     save_
+
+save__ma_design_pair_restraint.group_conditionality
+    _item_description.description
+;              Whether all or at least one of the candidate distances between
+               the two features must satisfy the restraint.
+;
+    _item.name                  '_ma_design_pair_restraint.group_conditionality'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          no
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+      'ALL'  'all candidate pairs between the two features must satisfy the restraint'
+      'ANY'  'at least one candidate pair between the two features must satisfy the restraint'
+     save_
+
+save__ma_design_pair_restraint.value
+    _item_description.description
+;              The requested interaction state or bond order for non-distance
+               pair restraints.
+;
+    _item.name                  '_ma_design_pair_restraint.value'
+    _item.category_id             ma_design_pair_restraint
+    _item.mandatory_code          no
+    _item_type.code               line
+     save_
+
+########################
+## MA_DESIGN_SYMMETRY ##
+########################
+
+save_ma_design_symmetry
+    _category.description
+;              Data items in the MA_DESIGN_SYMMETRY category record conventional
+               symmetry requested for a repeating unit selected by an entity
+               instance feature_id (at most one row per condition_id). Follow
+               PDBx point and helical symmetry conventions: C requires
+               circular_symmetry >= 1 (n operations); D requires
+               circular_symmetry >= 2 (2n operations); T, O, and I imply 12, 24,
+               and 60 operations respectively; H requires
+               number_of_operations >= 1, rotation_per_n_subunits, and
+               rise_per_n_subunits. Requested symmetry alone does not describe a
+               deposited assembly; use PDBX_STRUCT_OPER_LIST and
+               PDBX_STRUCT_ASSEMBLY_GEN for realized assembly construction.
+;
+    _category.id                  ma_design_symmetry
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_design_symmetry.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Request a C3 cyclic assembly.
+;
+;
+        loop_
+        _ma_design_symmetry.ordinal_id
+        _ma_design_symmetry.condition_id
+        _ma_design_symmetry.feature_id
+        _ma_design_symmetry.symbol
+        _ma_design_symmetry.circular_symmetry
+          1  4  5  C  3
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_design_symmetry
+     save_
+
+save__ma_design_symmetry.ordinal_id
+    _item_description.description
+;              A unique identifier for the design symmetry record.
+;
+    _item.name                  '_ma_design_symmetry.ordinal_id'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_design_symmetry.condition_id
+    _item_description.description
+;              The identifier for the design condition applied by this row.
+               This data item is a pointer to _ma_design_condition.id in the
+               MA_DESIGN_CONDITION category.
+;
+    _item.name                  '_ma_design_symmetry.condition_id'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_symmetry.condition_id'
+    _item_linked.parent_name    '_ma_design_condition.id'
+     save_
+
+save__ma_design_symmetry.feature_id
+    _item_description.description
+;              The identifier for the entity instance feature selecting the
+               repeating unit.
+               This data item is a pointer to _ma_feature_list.feature_id in the
+               MA_FEATURE_LIST category.
+;
+    _item.name                  '_ma_design_symmetry.feature_id'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_symmetry.feature_id'
+    _item_linked.parent_name    '_ma_feature_list.feature_id'
+     save_
+
+save__ma_design_symmetry.symbol
+    _item_description.description
+;              Schoenflies point group family (aligned with
+               _pdbx_point_symmetry.Schoenflies_symbol) or H for helical
+               symmetry.
+;
+    _item.name                  '_ma_design_symmetry.symbol'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+      'C'  'cyclic point group (requires circular_symmetry >= 1)'
+      'D'  'dihedral point group (requires circular_symmetry >= 2)'
+      'T'  'tetrahedral point group (12 operations)'
+      'O'  'octahedral point group (24 operations)'
+      'I'  'icosahedral point group (60 operations)'
+      'H'  'helical symmetry (requires number_of_operations, rotation and rise)'
+     save_
+
+save__ma_design_symmetry.circular_symmetry
+    _item_description.description
+;              The rotational order for C or D, or the number of helical starts
+               for H.
+;
+    _item.name                  '_ma_design_symmetry.circular_symmetry'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          no
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+     save_
+
+save__ma_design_symmetry.rotation_per_n_subunits
+    _item_description.description
+;              Signed helical rotation per n_subunits_divisor subunits in the
+               Cartesian operator convention.
+;
+    _item.name                  '_ma_design_symmetry.rotation_per_n_subunits'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              degrees
+     save_
+
+save__ma_design_symmetry.rise_per_n_subunits
+    _item_description.description
+;              Translation along the helical axis per n_subunits_divisor
+               subunits.
+;
+    _item.name                  '_ma_design_symmetry.rise_per_n_subunits'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          no
+    _item_type.code               float
+    _item_units.code              angstroms
+     save_
+
+save__ma_design_symmetry.n_subunits_divisor
+    _item_description.description
+;              The number of subunits used to express rise and rotation.
+;
+    _item.name                  '_ma_design_symmetry.n_subunits_divisor'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          no
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+     save_
+
+save__ma_design_symmetry.dyad_axis
+    _item_description.description
+;              Indicates the presence of a twofold axis normal to the helical
+               axis.
+;
+    _item.name                  '_ma_design_symmetry.dyad_axis'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          no
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+      'yes'
+      'no'
+     save_
+
+save__ma_design_symmetry.number_of_operations
+    _item_description.description
+;              The number of operations in the requested finite helical
+               representation.
+;
+    _item.name                  '_ma_design_symmetry.number_of_operations'
+    _item.category_id             ma_design_symmetry
+    _item.mandatory_code          no
+    _item_type.code               int
+    loop_
+    _item_range.minimum
+    _item_range.maximum
+      1  1
+      1  .
+     save_
+
+###########################
+## MA_DESIGN_METRIC_LINK ##
+###########################
+
+save_ma_design_metric_link
+    _category.description
+;              Data items in the MA_DESIGN_METRIC_LINK category connect a
+               quality metric definition to the design condition it evaluates.
+               Each combination of metric_id, condition_id, and relation_type
+               occurs at most once. Numerical values remain in the
+               model-specific QA categories.
+;
+    _category.id                  ma_design_metric_link
+    _category.mandatory_code      no
+     loop_
+    _category_key.name          '_ma_design_metric_link.ordinal_id'
+
+    loop_
+    _category_group.id           'inclusive_group'
+                                 'ma_group'
+    loop_
+    _category_examples.detail
+    _category_examples.case
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+;
+    Example 1 - Associate a QA metric definition with its condition.
+;
+;
+        loop_
+        _ma_design_metric_link.ordinal_id
+        _ma_design_metric_link.metric_id
+        _ma_design_metric_link.condition_id
+        _ma_design_metric_link.relation_type
+          1  1  3  violation
+;
+# - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+    _pdbx_category_context.type         CONTRIBUTED
+    _pdbx_category_context.category_id  ma_design_metric_link
+     save_
+
+save__ma_design_metric_link.ordinal_id
+    _item_description.description
+;              A unique identifier for the design metric link record.
+;
+    _item.name                  '_ma_design_metric_link.ordinal_id'
+    _item.category_id             ma_design_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               int
+     save_
+
+save__ma_design_metric_link.metric_id
+    _item_description.description
+;              The identifier for the quality metric definition.
+               This data item is a pointer to _ma_qa_metric.id in the
+               MA_QA_METRIC category.
+;
+    _item.name                  '_ma_design_metric_link.metric_id'
+    _item.category_id             ma_design_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_metric_link.metric_id'
+    _item_linked.parent_name    '_ma_qa_metric.id'
+     save_
+
+save__ma_design_metric_link.condition_id
+    _item_description.description
+;              The identifier for the design condition evaluated by this metric.
+               This data item is a pointer to _ma_design_condition.id in the
+               MA_DESIGN_CONDITION category.
+;
+    _item.name                  '_ma_design_metric_link.condition_id'
+    _item.category_id             ma_design_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               int
+    _item_linked.child_name     '_ma_design_metric_link.condition_id'
+    _item_linked.parent_name    '_ma_design_condition.id'
+     save_
+
+save__ma_design_metric_link.relation_type
+    _item_description.description
+;              The meaning of the reported metric for this design condition.
+;
+    _item.name                  '_ma_design_metric_link.relation_type'
+    _item.category_id             ma_design_metric_link
+    _item.mandatory_code          yes
+    _item_type.code               code
+    loop_
+    _item_enumeration.value
+    _item_enumeration.detail
+      'adherence'  'degree to which the model satisfies the requested condition'
+      'violation'  'magnitude by which the model deviates from the requested condition'
+      'coverage'   'fraction or extent of the requested selection evaluated or realized'
+     save_

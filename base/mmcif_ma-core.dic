@@ -6750,15 +6750,15 @@ save__ma_entity_instance_feature.feature_id
 save__ma_entity_instance_feature.label_asym_id
     _item_description.description
 ;              An asym/strand identifier of the entity instance feature. 
-               This data item is a pointer to _atom_site.label_asym_id in the
-               ATOM_SITE category.
+               This data item is a pointer to _struct_asym.id in the
+               STRUCT_ASYM category.
 ;
     _item.name                  '_ma_entity_instance_feature.label_asym_id'
     _item.category_id             ma_entity_instance_feature
     _item.mandatory_code          yes
     _item_type.code               code
     _item_linked.child_name       '_ma_entity_instance_feature.label_asym_id'
-    _item_linked.parent_name      '_atom_site.label_asym_id'
+    _item_linked.parent_name      '_struct_asym.id'
      save_
 
 ##########################
